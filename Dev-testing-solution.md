@@ -1,7 +1,6 @@
 This is the code I'm currently using for testing when developing elevatorcrush.
 
-`
-{
+`{
     init: function(elevators, floors) {
         var rotator = 0;
         _.each(floors, function(floor) {
@@ -21,5 +20,4 @@ This is the code I'm currently using for testing when developing elevatorcrush.
     },
     update: function(dt, elevators, floors) {
     }
-}
-`
+}`
