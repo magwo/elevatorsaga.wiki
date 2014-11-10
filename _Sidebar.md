@@ -1,3 +1,3 @@
-[[Home|elevator-crush-saga-wiki]]
+[[Home|home]]
 
 [[Solutions|solutions]]
