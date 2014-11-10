@@ -6,7 +6,7 @@ Post your programs for elevator control here! Please create a new page for your 
 
 Programs with simple event driven behaviour, typically less than 20 lines long.
 
-[[Developer testing solution|developer-testing-solution]] Used when developing elevatorcrush.
+* [[Developer testing solution|developer-testing-solution]] Used when developing elevatorcrush.
 
 ## Complex solutions
 
