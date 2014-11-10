@@ -4,7 +4,7 @@ Post your programs for elevator control here! Please create a new page for your 
 
 ## Simple solutions
 
-Programs with simple even driven behaviour, typically less than 20 lines long.
+Programs with simple event driven behaviour, typically less than 20 lines long.
 
 ## Complex solutions
 
