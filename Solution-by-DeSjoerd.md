@@ -1,6 +1,7 @@
 This solution solves levels 1 to 11. With some levels the variable nOfElevators must be tweaked to 1.
 
-`{
+`
+{
     init: function(elevators, floors) {
         var nOfElevators = elevators.length;
 
@@ -172,4 +173,5 @@ This solution solves levels 1 to 11. With some levels the variable nOfElevators 
     update: function(dt, elevators, floors) {
         // We normally don't need to do anything here
     }
-}`
+}
+`
