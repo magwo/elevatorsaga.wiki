@@ -2,52 +2,73 @@ No JavaScript experience before this, so no fancy stuff.
 
 {
     init: function(elevators, floors) {
-        var rotator = 0;
-        var reorder = true;
-        var minimalfilled = 0;
-        var orderelevators = false;
+        var reorder = true; //reorder floor order to minimize moves. Keep on true
+        var minimalfilled = 0; //set to 0.6 for minimal move challenges
+        var backtozero = false; //make elevators go back to floor zero if idle or not.
+    
+        var uppressed = []; //keep track of up button presses
+        var downpressed = []; //keep track of down button presses
         
+        // loop over floors
         _.each(floors, function(floor) {
-            floor.on("up_button_pressed down_button_pressed", function() {
-                var i = 0;
-                while(i<elevators.length){
-                    i++;
-                    var elevator = elevators[(rotator++) % elevators.length];
-                    if(elevator.loadFactor() == 0)
-                        break;
-                }
-                elevator.goToFloor(floor.level);
+            // if an up button is pressed, add it to the list of up presses
+            floor.on("up_button_pressed", function() {
+                uppressed.push(floor.level);
+            });
+            
+            // if a down button is pressed, add it to the list of down presses
+            floor.on("down_button_pressed", function() {
+                downpressed.push(floor.level);
             }); 
         });
+        
+        // loop over elevators
         _.each(elevators, function(elevator) {
+            
+            // if a button is pressed in the elevator, go to that floor (order can be changed when a floor is passed)
             elevator.on("floor_button_pressed", function(floorNum) {
                 elevator.goToFloor(floorNum);
             });
+            
+            // if idle, determine the next floor to go to
             elevator.on("idle", function() {
-                var middle = Math.floor(floors.length/2);
+                // compute the center floor - unused
+                //var middle = Math.floor(floors.length/2);
                 var floor;
-                if (orderelevators){
-                    var amtfloors = floors.length;
-                    var amtelevators = elevators.length;
-                    
-                    var indexofelevator = elevators.indexOf(elevator);
-                    floor = Math.floor(indexofelevator*amtfloors/amtelevators);
-                    
-                } else {
+                
+                // if a down button is pressed, go to the floor where a button is pressed
+                if (downpressed.length > 0) {
+                    floor = downpressed.pop();
+                // if an up button is pressed, go to the floor where an up button is pressed
+                // this comes after the down presses, because up presses mostly occur at ground floor, where plenty of elevators pass anyway
+                } else if (uppressed.length > 0){
+                    floor = uppressed.pop();
+                // if the variable is set to true, and no buttons are pressed, go to ground floor
+                } else if (backtozero){
                     floor = 0;
+                // stay on the current floor
+                } else {
+                    floor = elevator.currentFloor();
                 }
+                // go to the floor chosen above
                 elevator.goToFloor(floor);
-
             });
+            
+            // when stopping on a floor
             elevator.on("stopped_at_floor", function() {
+                // if the elevator is not sufficiently filled, stay on the current floor
+                // can be used for the minimal move challenges
                 if (elevator.loadFactor()<minimalfilled){
                     elevator.goToFloor(elevator.currentFloor(),true);
                 }
             });
+            
+            // when passing a floor, rearrange the queue
             elevator.on("passing_floor", function(floorNum, direction) {
+                
+                // remove potential duplicate values from the queue               
                 var i,
                 arr = elevator.destinationQueue;
-                console.log("Queue " + arr);
                 len=arr.length,
                 out=[],
                 obj={};
@@ -58,40 +79,40 @@ No JavaScript experience before this, so no fancy stuff.
                 for (i in obj) {
                     out.push(i);
                 }
-                console.log("Sorted " + out);
-                //duplicates removed
+                // duplicates removed
+                
+                // reorder the queue so floors on the path are first in the queue
                 if(reorder){
-                out=out.sort();
-                var out2=[];
-                var out3=[];
-                if(direction == "up"){
-                    for(i in out){
-                        if(out[i]>=floorNum){
-                            out2.push(out[i]);
-                        } else {
-                            out3.push(out[i]);
+                    out=out.sort();
+                    var out2=[];
+                    var out3=[];
+                    if(direction == "up"){
+                        for(i in out){
+                            if(out[i]>=floorNum){
+                                out2.push(out[i]);
+                            } else {
+                                out3.push(out[i]);
+                            }
+                        }
+                    } else {
+                        out = out.reverse();
+                        for(i in out){
+                            if(out[i]<=floorNum){
+                                out2.push(out[i]);
+                            } else {
+                                out3.push(out[i]);
+                            }
                         }
                     }
-                } else {
-                    out = out.reverse();
-                    for(i in out){
-                        if(out[i]<=floorNum){
-                            out2.push(out[i]);
-                        } else {
-                            out3.push(out[i]);
-                        }
-                    }
-                }
-                out = out2.concat(out3);
-                console.log("ordered " + out);
+                    out = out2.concat(out3);
                 }
 
                 elevator.destinationQueue = out;
                 elevator.checkDestinationQueue();
-                });
-                        
+            });                        
         });
     },
+        
     update: function(dt, elevators, floors) {
     }
 }
