@@ -14,3 +14,4 @@ Programs with simple event driven behaviour, typically less than 20 lines long.
 More advanced solutions here.
 
 * [[DeSjoerd solution|Solution-by-DeSjoerd]] (v 0.9)
+* [[toonvr's solution|toonvr's-solution]] (v 1.2)
