@@ -66,7 +66,7 @@ No JavaScript experience before this, so no fancy stuff.
                 var out3=[];
                 if(direction == "up"){
                     for(i in out){
-                        if(out[i]>floorNum){
+                        if(out[i]>=floorNum){
                             out2.push(out[i]);
                         } else {
                             out3.push(out[i]);
@@ -75,7 +75,7 @@ No JavaScript experience before this, so no fancy stuff.
                 } else {
                     out = out.reverse();
                     for(i in out){
-                        if(out[i]<floorNum){
+                        if(out[i]<=floorNum){
                             out2.push(out[i]);
                         } else {
                             out3.push(out[i]);
