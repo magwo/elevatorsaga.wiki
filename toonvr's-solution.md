@@ -34,7 +34,7 @@ No JavaScript experience before this, so no fancy stuff.
                     floor = Math.floor(indexofelevator*amtfloors/amtelevators);
                     
                 } else {
-                    floor = elevator.currentFloor();
+                    floor = 0;
                 }
                 elevator.goToFloor(floor);
 
