@@ -63,6 +63,10 @@ Does not work very well in limited moves mode.
         self.buttons[floorNum] = false;
       });
 
+      this.proxy.on('passing_floor', function(floorNum) {
+        self.onPassingFloor(floors[floorNum]);
+      });
+
       this.proxy.on('idle', function idle() {
         self.onidle();
       });
@@ -165,7 +169,13 @@ Does not work very well in limited moves mode.
 
     Elevator.prototype.onEmpty = function onEmpty() {
       this.dir = 0;
-      freeElevators.push(this);
+
+      // Move to the closest floor button
+      var floor = this.findButton(floorButtons);
+      if (!floor)
+        return freeElevators.push(this);
+
+      this.move(floor);
     };
 
     Elevator.prototype.onHalfEmpty = function onHalfEmpty() {
@@ -186,6 +196,29 @@ Does not work very well in limited moves mode.
         return this.onEmpty();
 
       this.move(floor);
+    };
+
+    Elevator.prototype.onPassingFloor = function onPassingFloor(floor) {
+      var button = floorButtons[floor.floorNum()];
+      if (button === 0)
+        return;
+      if (button & DISABLED)
+        return;
+
+      // The direction should match (if any is present)
+      if (this.dir > 0 && !(button && UP))
+        return;
+      if (this.dir < 0 && !(button && DOWN))
+        return;
+
+      // Full elevator
+      if (this.proxy.loadFactor() > 0.5)
+        return;
+
+      // Stop!
+      this.proxy.destinationQueue.unshift(floor.floorNum());
+      this.proxy.checkDestinationQueue();
+      floorButtons[floor.floorNum()] |= DISABLED;
     };
   },
   update: function(dt, elevators, floors) {
