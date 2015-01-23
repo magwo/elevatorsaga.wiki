@@ -20,3 +20,4 @@ More advanced solutions here.
 * [[aonsager's solution|aonsager's-solution]]
 * [indutny's solution](https://gist.github.com/indutny/b717bff602dd205b52c1)
 * [[Alber70g's solution|Solution-by-alber70g]]
+* [MarkusMattinen's solution](https://github.com/MarkusMattinen/elevatorsaga-solutions/blob/master/fairclosest.js)
