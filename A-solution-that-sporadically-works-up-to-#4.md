@@ -32,3 +32,11 @@ I got this far just messing around.  I write Java everday but Javascript only oc
     }
 }
 ```
+
+I am still getting my head around the API and how best to use it.  I am also trying to avoid creating data structures to put off the question of having any real architecture,  which involves having a strategy for managing asynchronous communications.
+
+One elevator is allocated to carry people up and another to carry down.  This may be right if 50% of traffic is up and 50% is down but I don't know that right now.  Certainly this strategy will break down on #5 when you have more elevators.
+
+My guess is that if I had the right tools to run simulations,  this could be tuned up to remove a little fat and then succeed consistently,  but I think that's a dead end,  and a next generation solution may try suboptimization of (i) choosing which elevator to load people on and (ii) how to get people out of the elevators.
+
+I think ANY strategy is going to need parametric tuning to put up the best score.  Some call this "machine learning";  the most fruitful strategy,  if complex,  could be something like the methods used for computer chess because the search space is not very big.
