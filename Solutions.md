@@ -21,3 +21,4 @@ More advanced solutions here.
 * [indutny's solution](https://gist.github.com/indutny/b717bff602dd205b52c1)
 * [[Alber70g's solution|Solution-by-alber70g]]
 * [MarkusMattinen's solution](https://github.com/MarkusMattinen/elevatorsaga-solutions/blob/master/fairclosest.js) for challenges 1-16 (v1.2)
+* [tasuk's solution](https://github.com/tasuk/elevatorsaga-solver) Worse than Markus Mattinen's solution.
