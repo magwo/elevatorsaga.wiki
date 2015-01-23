@@ -1,5 +1,7 @@
 ![illustration of this code being run](http://i.imgur.com/2zpxyhj.gif)
 
+Alternate title: [The Chinese Subway](https://www.youtube.com/watch?v=xG-meaGqg-M)
+
 This algorithm only uses the first elevator, waits ten seconds before moving (so the queue at every floor fills up), then moves up and down stopping at each floor.
 
 In practice it beats the "N elevator moves or less" levels with considerable margin to spare.
