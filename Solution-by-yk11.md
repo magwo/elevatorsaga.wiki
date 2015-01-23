@@ -1,8 +1,8 @@
 I want to give credit to DeSjoerd for using his structure to start me off.
 
-I simplified some of the logic and primarily modified the score assigned to elevators to determine which one will be selected.
+I simplified some of the logic and primarily modified the score assigned to elevators to determine which one will be selected and where the elevators go on idle.
 
-This solution reached level 17 (perpetual demo), and after 1200s converged on 2 transported/sec, avg wait time of 7.0s and max wait time of 20.5s.
+This solution reached level 17 (perpetual demo), and after 1200s converged on 2 transported/s, avg wait time of 6.8s and max wait time of 20.5s.
 
     {
     init: function(elevators, floors) {
@@ -48,7 +48,7 @@ This solution reached level 17 (perpetual demo), and after 1200s converged on 2 
                     return 0;
                 }
 
-                var multiplier = Math.abs(self.prevFloor - goToFloorNum) / 4;
+                var multiplier = Math.abs(self.prevFloor - goToFloorNum) / 6;
 
                 if (self.elevator.destinationQueue.length == 0) {
                     return multiplier;
@@ -58,7 +58,7 @@ This solution reached level 17 (perpetual demo), and after 1200s converged on 2 
                     multiplier *= 2;
                 }
 
-                multiplier += self.elevator.loadFactor() / 10;
+                multiplier += self.elevator.loadFactor() / 8;
 
                 return multiplier;
             };
@@ -107,7 +107,7 @@ This solution reached level 17 (perpetual demo), and after 1200s converged on 2 
                 if (next != -1) {
                     self.elevator.goToFloor(next);
                 } else {
-                    if (elevatorIndex % 3 == 0) {
+                    if (elevatorIndex % 4 != 0) {
                         self.elevator.goToFloor(0);
                     } else {
                         self.elevator.goToFloor(Math.floor((floors.length - 1) * ((elevatorIndex + 1) / nOfElevators)));
