@@ -22,7 +22,7 @@ I got this far just messing around.  I write Java everday but Javascript only oc
         }
         
         elevators[0].on("idle", function() { this.goToFloor(0)})
-        elevators[0].on("idle", function() { this.goToFloor(7)});
+        elevators[1].on("idle", function() { this.goToFloor(7)});
     },
     update: function(dt, elevators, floors) {
         // We normally don't need to do anything here
