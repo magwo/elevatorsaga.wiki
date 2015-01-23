@@ -1,6 +1,7 @@
 No JavaScript experience before this, so no fancy stuff.
 
-    {
+```javascript
+{
     init: function(elevators, floors) {
         var reorder = true; //reorder floor order to minimize moves. Keep on true 
         var minimalfilled = 0; //set to 0.6 for minimal move challenges 
@@ -128,4 +129,5 @@ No JavaScript experience before this, so no fancy stuff.
     
     update: function(dt, elevators, floors) {
     }
-    }
+}
+```
