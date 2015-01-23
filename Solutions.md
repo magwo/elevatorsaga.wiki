@@ -19,3 +19,4 @@ More advanced solutions here.
 * [kballenegger's solution](https://gist.github.com/kballenegger/e275a99d50de2ee07f97)
 * [[aonsager's solution|aonsager's-solution]]
 * [[indutny's solution|Solution-by-indutny]]
+* [[Alber70g's solution|Solution-by-alber70g]]
