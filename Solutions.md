@@ -18,3 +18,4 @@ More advanced solutions here.
 * [[Hacky solution to every "N-elevator moves or less" level|Christian-Genco's-hacky-solution-to-every-"N-elevator-moves-or-less"-level]] (v 0.1)
 * [kballenegger's solution](https://gist.github.com/kballenegger/e275a99d50de2ee07f97)
 * [[aonsager's solution|aonsager's-solution]]
+* [[indutny's solution|Solution-by-indutny]]
