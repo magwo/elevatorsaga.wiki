@@ -1,4 +1,4 @@
-This solution does work solve every challenge so far (1 through 17) although struggles with 2, 5 and 16 and requires a little luck, about 33% to 50% of the time it works other times it just misses.
+This solution does work solve every challenge so far (1 through 16) although struggles with 2, 5 and 16 and requires a little luck, about 33% to 50% of the time it works other times it just misses.
 
 It abuses the url of the page to know when to switch to using fewest move mode. I'm also taking advantage of the fact every person that boards the lift presses the button for their floor regardless of if it is already pressed, this allows both waiting for a full lift without the variance of the loadFactor() function and choosing a next floor that will offload the most people.
 
