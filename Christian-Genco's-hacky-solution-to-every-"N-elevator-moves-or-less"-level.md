@@ -1,4 +1,6 @@
-This algorithm only uses the first elevator, waits ten seconds before moving to fill up the queue at every floor, then moves to each floor sequentially. In practice it beats the "N elevator moves or less" levels with considerable margin to spare.
+This algorithm only uses the first elevator, waits ten seconds before moving (so the queue at every floor fills up), then moves up and down stopping at each floor.
+
+In practice it beats the "N elevator moves or less" levels with considerable margin to spare.
 
 ```javascript
 {
