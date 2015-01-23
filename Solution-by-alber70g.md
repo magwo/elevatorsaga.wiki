@@ -2,7 +2,7 @@ In progress of fullfillment: https://gist.github.com/Alber70g/8b9f77161471ca8c43
 
 This solution works for every challenge up to 9 (din't look further yet). 
 
-When the challenge has to be done with max 'x' number of moves, change the `var e = 0` in the foreach to `var e = <all elevators minus 1`.
+When the challenge has to be done with max 'x' number of moves, change the `var e = 0` in the foreach to `var e = <all elevators minus 1>`.
 
 ```javascript
 {
