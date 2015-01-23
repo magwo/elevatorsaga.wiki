@@ -1,5 +1,7 @@
 The general strategy is for each elevator to keep moving up and down, and to pick up any people along the way.
 
+I'm having a hard time with the max-moves restrictions without resorting to tricks like only using one elevator
+
 ```javascript
 {
     init: function(elevators, floors) {
