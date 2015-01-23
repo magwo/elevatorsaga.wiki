@@ -15,3 +15,4 @@ More advanced solutions here.
 
 * [[DeSjoerd solution|Solution-by-DeSjoerd]] (v 0.9)
 * [[toonvr's solution|toonvr's-solution]] (v 1.2)
+* [[Hacky solution to every "N-elevator moves or less" level|Christian-Genco's-hacky-solution-to-every-%22N-elevator-moves-or-less%22-level]] (v 0.1)
