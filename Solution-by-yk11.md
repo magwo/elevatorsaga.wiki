@@ -1,4 +1,4 @@
-I want to give credit to DeSjoert for using his structure to start me off.
+I want to give credit to DeSjoerd for using his structure to start me off.
 
 I simplified some of the logic and primarily modified the score assigned to elevators to determine which one will be selected.
 
