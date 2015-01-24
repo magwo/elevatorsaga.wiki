@@ -1,5 +1,7 @@
 This is my independently crafted solution.
 
+To copy the format from [[Solution-by-yk11]], this solution reached level 17 (perpetual demo), and after 1200s converged on 1.99 transported/s, avg wait time of 6.9s and max wait time of 20.0s, and 11827 moves (roughly 10 moves/s).
+
     {
         /* This is my (Joel Yliluoma's) solution to Elevator Saga at http://play.elevatorsaga.com/ */
         /* This code plows through all challenges from #1 to #17. However, note:
