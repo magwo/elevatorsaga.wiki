@@ -1,7 +1,9 @@
 This is my independently crafted solution.
 
-To copy the format from [[Solution-by-yk11]], this solution reached level 17 (perpetual demo), and after 1200s converged on 1.99 transported/s, avg wait time of 6.9s and max wait time of 20.0s, and 11827 moves (roughly 10 moves/s).
+To copy the format from [[Solution-by-yk11]], this solution reached level 17 (perpetual demo);
+after 1200s, converged on 1.99 transported/s, avg wait time of 6.9s and max wait time of 20.0s, and 11827 moves (roughly 10 moves/s). 2386 people transported.
 
+On second run-through (to be also compatible with stats on [[Cheng's-Solution-(Balanced-Benchmarks)]]), after 1000s, 1.99 transported/s, avg wait time of 6.9s, max wait time of 21.3s, 10056 moves, 1985 people transported.
     {
         /* This is my (Joel Yliluoma's) solution to Elevator Saga at http://play.elevatorsaga.com/ */
         /* This code plows through all challenges from #1 to #17. However, note:
@@ -73,7 +75,7 @@ To copy the format from [[Solution-by-yk11]], this solution reached level 17 (pe
                         // The score (really penalty) is the distance to the current floor
                         var score = (1+Math.abs(order - cur)) * 8;
                         if(curdir != 0 && (curdir > 0) != (order > cur)) score += 120; // Orders to change direction are ranked low
-                        score += age[order];
+                        score += age[order]; // Comment this line out for challenge #17 (perpetual)
                         if(score < bestscore) { bestscore=score; target=order; }
                     } }
                     // Now get the highest ranking candidate, and honor it
