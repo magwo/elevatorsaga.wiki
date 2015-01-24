@@ -11,8 +11,8 @@ Results:
 * Avg Waiting Time: 6.7s
 * Max Waiting Time: 21.1s
 * Moves: 10709
-    /* for play.elevatorsaga.com */
-    {
+    
+        {
         init: function(elevators, floors) {
             var nOfElevators = elevators.length;
 
@@ -179,4 +179,4 @@ Results:
         update: function(dt, elevators, floors) {
             // We normally don't need to do anything here
         }
-    }
+        }
