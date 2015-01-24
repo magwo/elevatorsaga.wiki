@@ -15,9 +15,14 @@ Solution is based on simple heuristics:
 # First, find the best candidate for a {{{floor_button_pressed}}} event ({{{scheduleElevatorForFloorButtonEvent(floor, isGoingUp)}}}).
 # Then, put the {{{floorNum()}}} of the floor emitting the event to the found candidate's {{{destinationQueue}}} in an appropriate place ({{{queueDestinationForElevator(elevator, floorNum)}}}).
 
+The solution doesn't hard-code specific treatment or tweaks based on challenge number, instead it's generically designed and can respond to new challenges or modifications of existing challenges without modifying the code. 
+
 Potential improvements using more advanced mature algorithms:
 * Patten Recognition: if ground floor or any other certain floor is detected to have much larger delta of number of floor request using [[Moving Average Filter|http://en.wikipedia.org/wiki/Moving_average]], then switch to a pre-defined and optimized elevator scheduling pattern for that traffic pattern. It can be done by pre-define a series of weights and a factor-weight-adjustable algorithm.
 * Dynamic Programming: set the goal of each elevator is to clean out its passengers as soon as possible measured by number of elevator moves remaining, then calculate the new remaining moves after the elevator has either: going up 1 floor, going down 1 floor, remain on the current floor but open elevator door.
+
+Gist page:
+https://gist.github.com/onlyurei/caf98978cd7bf8e64198
 
 {{{
 {
