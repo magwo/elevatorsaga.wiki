@@ -1,12 +1,12 @@
 Currently fails for 14, 15 marginally, requires fast speed (8x, 13x) to pass 13. 
 
-Level 17 benchmark (@21x):
+Best benchmarks for Level 17 (@21x) so far:
 
 * Transported: 1995
 * Elapsed time: 1000s
 * **Transported/s: 1.99**
 * **Avg waiting time: 6.7s**
-* //Max waiting time: 24.1s//
+* //Max waiting time: 22.1s//
 * **Moves: 9210**
 
 Saves on **moves** and has decent **throughput**, at the expense of //occasional spikes of waiting time//. 
