@@ -26,3 +26,4 @@ More advanced solutions here.
 * [[yk11's solution|Solution-by-yk11]] for all levels
 * [marado's solution](https://github.com/marado/elevator-saga-solutions/) for 1-12
 * [[Cheng's Solution|Cheng's Solution (Balanced Benchmarks)]] with balanced benchmarks for level 17
+* [[Bisqwit's solution|Solution-by-Bisqwit]] for all levels
