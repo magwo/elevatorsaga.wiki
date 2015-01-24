@@ -2,7 +2,7 @@ I want to give credit to DeSjoerd for using his structure to start me off.
 
 I simplified some of the logic and primarily modified the score assigned to elevators to determine which one will be selected and where the elevators go on idle.
 
-This solution reached level 17 (perpetual demo), and after 1200s converged on 2 transported/s, avg wait time of 6.8s and max wait time of 20.5s.
+This solution reached level 17 (perpetual demo), and after 1200s converged on 2 transported/s, avg wait time of 6.8s and max wait time of 20.5s, and 12386 moves (roughly 10 moves/s).
 
     {
     init: function(elevators, floors) {
