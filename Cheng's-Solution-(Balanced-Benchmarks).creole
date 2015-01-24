@@ -1,4 +1,4 @@
-Fails for 7, 12, 14.
+Currently fails for 13, 14 marginally.
 
 Level 17 benchmark (@21x):
 
@@ -75,7 +75,7 @@ Saves on **moves** and has decent **throughput**, at the expense of //occasional
         function scheduleElevatorForFloorButtonEvent(floor, isGoingUp) {
             var candidate = null;
             elevators.forEach(function (elevator) {
-                if (elevator.loadFactor() < 1) {
+                if ((elevator.loadFactor() < 1) || (elevator.destinationQueue[0] == floor.floorNum())) {
                     if (candidate) {
                         candidate.floorDiff = Math.abs(candidate.currentFloor() - floor.floorNum());
                         elevator.floorDiff = Math.abs(elevator.currentFloor() - floor.floorNum());
