@@ -1,3 +1,4 @@
+{{{
 {
     init: function (elevators, floors) {
 
@@ -74,7 +75,7 @@
                                 candidate = elevator;
                             }
                         } else {
-                            if ((elevator.floorDiff < candidate.floorDiff) && ((isElevatorGoingUp(elevator) == isGoingUp) || (isElevatorGoingDown(elevator) != isGoingUp)) && isFloorPickupableForElevator(elevator, floor.floorNum())) {
+                            if ((elevator.floorDiff < candidate.floorDiff) && (elevator.loadFactor() < candidate.loadFactor()) && ((isElevatorGoingUp(elevator) == isGoingUp) || (isElevatorGoingDown(elevator) != isGoingUp)) && isFloorPickupableForElevator(elevator, floor.floorNum())) {
                                 candidate = elevator;
                             }
                         }
@@ -121,3 +122,5 @@
         // We normally don't need to do anything here
     }
 }
+
+}}}
