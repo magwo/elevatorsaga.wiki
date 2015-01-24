@@ -3,7 +3,7 @@ This is my independently crafted solution, written without reading anyone else's
 To copy the format from [[Solution-by-yk11]], this solution reached level 17 (perpetual demo);
 after 1200s, converged on 1.99 transported/s, avg wait time of 6.9s and max wait time of 20.0s, and 11827 moves (roughly 10 moves/s). 2386 people transported.
 
-On second run-through (to be also compatible with stats on [[Cheng's-Solution-(Balanced-Benchmarks)]]), after 1000s, 1.99 transported/s, avg wait time of 6.9s, max wait time of 21.3s, 10056 moves, 1985 people transported.
+On second run-through (to be also compatible with stats on [[Cheng's-Solution-(Balanced-Benchmarks)]]), after 1000s, 1.99 transported/s, avg wait time of 6.8s, max wait time of 19.8s, 10197 moves, 1991 people transported.
 
     {
         /* This is my (Joel Yliluoma's) solution to Elevator Saga at http://play.elevatorsaga.com/ */
@@ -48,6 +48,7 @@ On second run-through (to be also compatible with stats on [[Cheng's-Solution-(B
                 };
                 e.on("floor_button_pressed", function(num){ pOrder[num]=num; });
                 e.on("passing_floor", function(f,dir) {
+                    //return; // Uncomment for challenge #17
                     if(pOrder[f] || (e.loadFactor() < 0.3 && (
                                       (/*dir=="up" &&*/ upOrder[f])
                                    || (/*dir=="down" &&*/ dnOrder[f]) )))
