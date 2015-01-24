@@ -4,7 +4,7 @@
 
         function queueDestinationForElevator(elevator, floorNum) {
             if (elevator.destinationQueue.length) {
-                if (elevator.goingUpIndicator()) {
+                if (isElevatorGoingUp(elevator)) {
                     if (floorNum < elevator.destinationQueue[0]) {
                         if (elevator.currentFloor() < floorNum) {
                             elevator.destinationQueue.splice(0, 0, floorNum);
@@ -122,5 +122,4 @@
         // We normally don't need to do anything here
     }
 }
-
 }}}
