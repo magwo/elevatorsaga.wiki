@@ -23,3 +23,4 @@ More advanced solutions here.
 * [MarkusMattinen's solution](https://github.com/MarkusMattinen/elevatorsaga-solutions/blob/master/fairclosest.js) for challenges 1-16 (v1.2)
 * [tasuk's solution](https://github.com/tasuk/elevatorsaga-solver) Worse than Markus Mattinen's solution.
 * [benjamg's solution](https://github.com/magwo/elevatorsaga/wiki/All-puzzle-solution-by-@benjamg-%28struggles-with-2,-5-and-16%29) for 1 to 16
+* [[yk11's solution|Solution-by-yk11]] for all levels
