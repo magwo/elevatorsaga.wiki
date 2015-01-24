@@ -2,14 +2,14 @@ Fails for 7, 12, 14.
 
 Level 17 benchmark (@21x):
 
-* Transported: 1988
+* Transported: 1990
 * Elapsed time: 1000s
-* Transported/s: 1.99
-* Avg waiting time: 6.9s
-* Max waiting time: 24.1s
-* Moves: 9119
+* **Transported/s: 1.99**
+* **Avg waiting time: 6.8s**
+* //Max waiting time: 24.1s//
+* **Moves: 9110**
 
-Saves on moves and throughput on the expense of occasional spike of waiting time. 
+Saves on **moves** and has decent **throughput**, at the expense of //occasional spikes of waiting time//. 
 
 {{{
 {
