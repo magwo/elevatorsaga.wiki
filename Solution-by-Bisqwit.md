@@ -1,4 +1,4 @@
-This is my independently crafted solution.
+This is my independently crafted solution, written without reading anyone else's solutions.
 
 To copy the format from [[Solution-by-yk11]], this solution reached level 17 (perpetual demo);
 after 1200s, converged on 1.99 transported/s, avg wait time of 6.9s and max wait time of 20.0s, and 11827 moves (roughly 10 moves/s). 2386 people transported.
