@@ -75,13 +75,13 @@ Saves on **moves** and has decent **throughput**, at the expense of //occasional
         function scheduleElevatorForFloorButtonEvent(floor, isGoingUp) {
             var candidate = null;
             elevators.forEach(function (elevator) {
-                if ((elevator.loadFactor() < 1) || (elevator.destinationQueue[0] == floor.floorNum())) {
+                if (elevator.loadFactor() < 1) {
                     if (candidate) {
                         candidate.floorDiff = Math.abs(candidate.currentFloor() - floor.floorNum());
                         elevator.floorDiff = Math.abs(elevator.currentFloor() - floor.floorNum());
                         if (!elevator.destinationQueue.length) {
                             if (!candidate.destinationQueue.length) {
-                                if (elevator.floorDiff < candidate.floorDiff) {
+                                if ((elevator.floorDiff < candidate.floorDiff) || ((elevator.floorDiff == candidate.floorDiff) && (elevator.loadFactor() < candidate.loadFactor()))) {
                                     candidate = elevator;
                                 }
                             } else {
