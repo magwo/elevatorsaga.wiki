@@ -61,7 +61,7 @@
         function scheduleElevatorForFloorButtonEvent(floor, isGoingUp) {
             var candidate = null;
             elevators.forEach(function (elevator) {
-                if (elevator.loadFactor() < 1) {
+                if ((elevator.loadFactor() < 1) || (elevator.destinationQueue[0] == floor.floorNum())) {
                     if (candidate) {
                         candidate.floorDiff = Math.abs(candidate.currentFloor() - floor.floorNum());
                         elevator.floorDiff = Math.abs(elevator.currentFloor() - floor.floorNum());
@@ -87,7 +87,7 @@
                 queueDestinationForElevator(candidate, floor.floorNum());
             } else {
                 elevators.sort(function (a, b) {
-                    return a.floorDiff < b.floorDiff;
+                    return (a.floorDiff < b.floorDiff) && (a.loadFactor() < b.loadFactor());
                 });
                 queueDestinationForElevator(elevators[0], floor.floorNum());
             }
