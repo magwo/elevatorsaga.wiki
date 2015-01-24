@@ -1,4 +1,4 @@
-`{
+{
     init: function (elevators, floors) {
 
         function queueDestinationForElevator(elevator, floorNum) {
@@ -121,4 +121,3 @@
         // We normally don't need to do anything here
     }
 }
-`
