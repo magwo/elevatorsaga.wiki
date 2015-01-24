@@ -25,4 +25,4 @@ More advanced solutions here.
 * [benjamg's solution](https://github.com/magwo/elevatorsaga/wiki/All-puzzle-solution-by-@benjamg-%28struggles-with-2,-5-and-16%29) for 1 to 16
 * [[yk11's solution|Solution-by-yk11]] for all levels
 * [marado's solution](https://github.com/marado/elevator-saga-solutions/) for 1-12
-* [[Cheng's Solution|Cheng's Solution (Balanced Benchmarks)]] fails for a couple but with balanced benchmarks for level 17
+* [[Cheng's Solution|Cheng's Solution (Balanced Benchmarks)]] with balanced benchmarks for level 17
