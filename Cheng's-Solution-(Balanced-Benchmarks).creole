@@ -16,7 +16,7 @@ Solution is based on naive heuristics:
 # Then, put the {{{floorNum()}}} of the floor emitting the event to the found candidate's {{{destinationQueue}}} in an appropriate place ({{{queueDestinationForElevator(elevator, floorNum)}}}).
 
 Potential improvements using more advanced mature algorithms:
-* Patten Recognition: if ground floor or any other certain floor is detected to have much larger delta of number of floor request, then switch to a pre-defined and optimized pattern for that traffic pattern
+* Patten Recognition: if ground floor or any other certain floor is detected to have much larger delta of number of floor request using [[Moving Average Filter|http://en.wikipedia.org/wiki/Moving_average]], then switch to a pre-defined and optimized pattern for that traffic pattern
 * Dynamic Programming: set the goal of each elevator is to clean out its passengers as soon as possible measured by number of elevator moves remaining, then calculate the new remaining moves after the elevator has either: going up 1 floor, going down 1 floor, remain on the current floor but open elevator door.
 
 {{{
