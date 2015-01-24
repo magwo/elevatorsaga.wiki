@@ -4,6 +4,7 @@ To copy the format from [[Solution-by-yk11]], this solution reached level 17 (pe
 after 1200s, converged on 1.99 transported/s, avg wait time of 6.9s and max wait time of 20.0s, and 11827 moves (roughly 10 moves/s). 2386 people transported.
 
 On second run-through (to be also compatible with stats on [[Cheng's-Solution-(Balanced-Benchmarks)]]), after 1000s, 1.99 transported/s, avg wait time of 6.9s, max wait time of 21.3s, 10056 moves, 1985 people transported.
+
     {
         /* This is my (Joel Yliluoma's) solution to Elevator Saga at http://play.elevatorsaga.com/ */
         /* This code plows through all challenges from #1 to #17. However, note:
