@@ -1,3 +1,16 @@
+Fails for 7, 12, 14.
+
+Level 17 benchmark (@21x):
+
+Transported: 1988
+Elapsed time: 1000s
+Transported/s: 1.99
+Avg waiting time: 6.9s
+Max waiting time: 24.1s
+Moves: 9119
+
+Saves on moves and throughput on the expense of occasional spike of waiting time. 
+
 {{{
 {
     init: function (elevators, floors) {
