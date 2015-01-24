@@ -13,7 +13,7 @@ Saves on **moves** and has decent **throughput**, at the expense of //occasional
 
 Solution is based on naive heuristics:
 # First, find the best candidate for a {{{floor_button_pressed}}} event ({{{scheduleElevatorForFloorButtonEvent(floor, isGoingUp)}}}).
-# Then, put the {{{floorNum()}}} of the request to the found candidate's {{{destinationQueue}}} in an appropriate place ({{{queueDestinationForElevator(elevator, floorNum)}}}).
+# Then, put the {{{floorNum()}}} of the floor emitting the event to the found candidate's {{{destinationQueue}}} in an appropriate place ({{{queueDestinationForElevator(elevator, floorNum)}}}).
 
 Potential improvements using more advanced mature algorithms:
 * Patten Recognition: if ground floor or any other certain floor is detected to have much larger delta of number of floor request, then switch to a pre-defined and optimized pattern for that traffic pattern
