@@ -20,7 +20,7 @@ More advanced solutions here.
 * [[aonsager's solution|aonsager's-solution]]
 * [indutny's solution](https://gist.github.com/indutny/b717bff602dd205b52c1)
 * [[Alber70g's solution|Solution-by-alber70g]]
-* [MarkusMattinen's solution](https://github.com/MarkusMattinen/elevatorsaga-solutions/blob/master/fairclosest.js) for all challenges
+* [MarkusMattinen's solution](https://github.com/MarkusMattinen/elevatorsaga-solutions) for all challenges
 * [tasuk's solution](https://github.com/tasuk/elevatorsaga-solver) Worse than Markus Mattinen's solution.
 * [benjamg's solution](https://github.com/magwo/elevatorsaga/wiki/All-puzzle-solution-by-@benjamg-%28struggles-with-2,-5-and-16%29) for 1 to 16
 * [[yk11's solution|Solution-by-yk11]] for all levels
