@@ -105,8 +105,6 @@ Stats in perpetual demo: after 1000s, 1.99 transported/s, avg wait time of 6.2s,
                 });
                 e.on("stopped_at_floor", function(f) {
                     // We have arrived at this floor.
-                    if(e.goingUpIndicator()) delete summonUp[f]; // Elevator is no longer summoned here.
-                    if(e.goingDnIndicator()) delete summonDn[f];
                     delete e.pOrder[f];   // Nobody aboard anymore who wants to exit here.
                     e.currentTarget = -1; // We're actually going nowhere right now.
                     e.currentOrigin = f;  // And this is our new point of origin.
@@ -127,6 +125,8 @@ Stats in perpetual demo: after 1000s, 1.99 transported/s, avg wait time of 6.2s,
                     // If we don't have any passengers anymore, set both indicators
                     if(!Object.keys(e.pOrder).length)
                       { e.goingUpIndicator(true); e.goingDnIndicator(true); }
+                    if(e.goingUpIndicator()) delete summonUp[f]; // Elevator is no longer summoned here.
+                    if(e.goingDnIndicator()) delete summonDn[f];
                 });
                 e.on("idle", function(){
                     var cur = e.currentFloor(),  bestscore=-1e30, target = e.currentOrigin;
