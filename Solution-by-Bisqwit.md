@@ -17,10 +17,14 @@ Approximate success rates:
 
 Each elevator makes standalone decisions, but they may signal another elevator to change their route.
 
+#### When idle ####
+
 Whenever an elevator is idle, it picks a new target floor from a set of candidates. Candidates are any floors that match the following criteria:
 * A passenger aboard wants to go there, or someone in that floor is summoning an elevator, and our current arrows match that request.
 * Check whether some other elevators are currently heading towards that floor. If there is another elevator that is targeting this floor, and is closer to that floor than we are, and we don't have passengers exiting in that floor, discard this candidate.
 * If there were no candidates, the source floor is chosen as a candidate. In the beginning of the simulation, the serial index of each elevator becomes their source floor.
+
+#### Candidate floor ranking ####
 
 Candidates are ranked according to fitness, in order of importance:
 * If our passenger wants to exit in that floor, the longer they've been waiting, the better the fitness.
@@ -29,13 +33,19 @@ Candidates are ranked according to fitness, in order of importance:
 
 The best matching candidate is chosen as a new target floor, and the elevator starts moving towards the target floor. 
 
+#### Unscheduled stops #### 
+
 Whenever a moving elevator is about to pass a floor, it checks whether to make an unscheduled stop in that floor. If a stop is made, the current target is cancelled and that floor is set as a new target.
 * If there is a passenger who wants to exit in that floor, make a stop.
 * If an elevator has been summoned in that floor and our current arrows match that request, and no other elevator is currently heading towards that floor, and we have room in the elevator, make a stop. Maximum weight is 0.7 if we have passengers exiting in that floor; 0.3 otherwise.
 
+#### Arrivals ####
+
 Whenever an elevator arrives in a floor, the current floor is set as a new source floor for that elevator. If there remain no passengers, both its arrow lights will light up (passengers will be picked up towards any direction). Additionally, if there is another elevator still heading towards this floor, and all of the following criteria are met, force the other elevator to cancel its current route and calculate a new one.
 * The other elevator is not depositing passengers in that floor.
 * The other elevator doesn't have arrow-lights on that we don't also have.
+
+#### Departures ####
 
 Whenever an elevator departs, the passengers' destinations are checked. If there is a destination above our current target, we light the up-arrow. If there is a destination below our current target, we light the down-arrow. If we didn't decide to light either arrow, we light both arrows.
 
