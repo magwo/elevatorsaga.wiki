@@ -39,6 +39,7 @@ Stats in perpetual demo: after 1000s, 1.99 transported/s, avg wait time of 6.6s,
             };
     
             var elevno=0;
+            //elevators.pop(); // uncomment to pass challenges #6 and #7 easily
             elevators.forEach(function(e) { 
                 e.goingDnIndicator = e.goingDownIndicator; // Create a function alias.
                 // Keep both up & down indicators always shining. Turns out that in practice,
