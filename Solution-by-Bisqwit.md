@@ -41,7 +41,7 @@ Whenever a moving elevator is about to pass a floor, it checks whether to make a
 
 #### Arriving ####
 
-Whenever an elevator arrives in a floor, the current floor is set as a new source floor for that elevator. If there remain no passengers, both its arrow lights will light up (passengers will be picked up towards any direction). Additionally, if there is another elevator still heading towards this floor, and all of the following criteria are met, force the other elevator to cancel its current route and calculate a new one.
+Whenever an elevator arrives in a floor, the current floor is set as a new source floor for that elevator. If there remain no passengers, both its arrow lights will light up (passengers will be picked up towards any direction). Additionally, if there is another elevator still heading towards this floor, and all of the following criteria are met, the other elevator is forced to cancel its current route and calculate a new one (by entering its idle state, even though it is moving).
 * The other elevator is not depositing passengers in that floor.
 * The other elevator doesn't have arrow-lights on that we don't also have.
 
