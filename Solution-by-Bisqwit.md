@@ -3,7 +3,7 @@ This is my best solution so far. It does utilize the up and down indicators to c
 Stats in perpetual demo: after 1000s, 1.99 transported/s, avg wait time of 6.2s, max wait time of 17.3s, 10026 moves, 1986 people transported.
 
 Explanation for the algorithm:
-* Each elevator makes standalone decisions.
+* Each elevator makes standalone decisions, but they may signal another elevator to change their route.
 * Whenever an elevator is idle, it picks a new target floor; a candidate.
     * Candidates are any floors that match the following criteria:
         * A passenger wants to go there.
@@ -14,7 +14,7 @@ Explanation for the algorithm:
         * The closer the floor is to where we are now, the better the fitness.
         * The longer time since someone last visited that floor, the better the fitness.
         * If our passenger wants to exit in that floor, the longer since that request was made, the better the fitness.
-    * The best matching candidate is chosen as a new target floor.
+    * The best matching candidate is chosen as a new target floor, and the elevator starts moving towards the target floor.
 * Whenever a moving elevator is about to pass a floor, it checks whether to make an unscheduled stop in that floor.
     * If there is a passenger who wants to exit in that floor, make a stop.
     * If an elevator has been summoned in that floor and our current arrows match that request, and no other elevator is currently heading towards that floor, and we have room in the elevator, make a stop. Maximum weight is 0.7 if we have passengers exiting in that floor; 0.3 otherwise.
