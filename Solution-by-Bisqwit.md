@@ -98,33 +98,41 @@ Whenever an elevator departs, the passengers' destinations are checked. If there
                         e.trigger("idle"); // Calculate a new target
                 };
                 // couldPickPassengers: Determine whether we could pick passengers in given floor
-                e.couldPickPassengersUp = function(f, ignore_others)
+                e.couldPickPassengersUp = function(f, robbing)
                 {
                     if(summonUp[f] && e.goingUpIndicator() && e.loadFactor() < (e.pOrder[f] ? 0.7 : 0.3))
                     {
-                        if(ignore_others) return true;
-                        // If some other elevator is already on it, don't take it
-                        var sum = 0;
-                        elevators.forEach(function(e2) { if(e2.currentTarget == f && e2.goingUpIndicator()) ++sum });
-                        if(!sum) return true;
+                        // Check if some other elevator is also acting on this request.
+                        var bad = false;
+                        elevators.forEach(function(e2) {
+                            // Even if they are, but they are farther than we are, consider robbing their task.
+                            if(e2.currentTarget == f && e2.goingUpIndicator()
+                            && (!robbing || e2.pOrder[f] || Math.abs(e2.currentFloor() - f) < Math.abs(e.currentFloor() - f)))
+                                bad = true;
+                         });
+                        if(!bad) return true;
                     }
                     return false;
                 };
-                e.couldPickPassengersDn = function(f, ignore_others)
+                e.couldPickPassengersDn = function(f, robbing)
                 {
                     if(summonDn[f] && e.goingDnIndicator() && e.loadFactor() < (e.pOrder[f] ? 0.7 : 0.3))
                     {
-                        if(ignore_others) return true;
-                        // If some other elevator is already on it, don't take it
-                        var sum = 0;
-                        elevators.forEach(function(e2) { if(e2.currentTarget == f && e2.goingDnIndicator()) ++sum });
-                        if(!sum) return true;
+                        // Check if some other elevator is also acting on this request.
+                        var bad = false;
+                        elevators.forEach(function(e2) {
+                            // Even if they are, but they are farther than we are, consider robbing their task.
+                            if(e2.currentTarget == f && e2.goingDnIndicator()
+                            && (!robbing || e2.pOrder[f] || Math.abs(e2.currentFloor() - f) < Math.abs(e.currentFloor() - f)))
+                                bad = true;
+                         });
+                        if(!bad) return true;
                     }
                     return false;
                 };
                 e.on("passing_floor", function(f,dir) {
-                    // If we're passing by a floor, check if there's
-                    // a good reason to make an unscheduled stop there
+                    // If we're passing by a floor, check if there's/ a good reason to make an unscheduled stop there.
+                    // However, don't rob another elevator, or the candidate scoring in idle() is for nothing.
                     if(f == e.currentTarget) return;
                     if(e.pOrder[f]    // If the elevator must stop in this floor (but is currently heading some other floor)
                     || e.couldPickPassengersDn(f,false)
@@ -149,13 +157,13 @@ Whenever an elevator departs, the passengers' destinations are checked. If there
                         && e.goingUpIndicator() >= e2.goingUpIndicator()
                         && e.goingDnIndicator() >= e2.goingDnIndicator())
                         {
-                          e2.reschedule(-1);
+                            e2.reschedule(-1);
                         }
                     });
                     // If we don't have any passengers anymore, set both indicators
-                    if(!Object.keys(e.pOrder).length)
-                      { e.goingUpIndicator(true); e.goingDnIndicator(true); }
-                    if(e.goingUpIndicator()) delete summonUp[f]; // Elevator is no longer summoned here.
+                    if(!Object.keys(e.pOrder).length) { e.goingUpIndicator(true); e.goingDnIndicator(true); }
+                    // An elevator is no longer being summoned here.
+                    if(e.goingUpIndicator()) delete summonUp[f];
                     if(e.goingDnIndicator()) delete summonDn[f];
                 });
                 e.on("idle", function(){
@@ -166,32 +174,19 @@ Whenever an elevator departs, the passengers' destinations are checked. If there
                         // Ignore requests to go to a floor we're already in, unless we're currently moving
                         if(f == cur && e.currentTarget == -1) { continue; }
                         // Ignore requests that someone else is already handling, unless only we can
-                        if(!e.pOrder[f])
+                        if(e.pOrder[f]
+                        || e.couldPickPassengersUp(f,true)
+                        || e.couldPickPassengersDn(f,true))
                         {
-                            // Ignore floor if there's nothing we can do there
-                            if(!e.couldPickPassengersUp(f,true)
-                            && !e.couldPickPassengersDn(f,true))
-                                continue;
-                            // Check if we're closer to the target floor than whoever is handling it
-                            // If we are, consider robbing the task
-                            var competition = top*5;
-                            elevators.forEach(function(e2){
-                               // They are, and it's not because they have passengers leaving there.
-                               if(e2.currentTarget == f && !e2.pOrder[f])
-                                   competition = Math.min(competition, Math.abs(f - e2.currentFloor()));
-                            });
-                            // Ignore task if they are better equipped to deal with it
-                            if(competition < Math.abs(f - e.currentFloor())) continue;
+                            // The score is how eager we are to take this particular floor
+                            // Math.abs(f - cur)  = the distance to the current floor.
+                            // totalage-age[f]    = How many ticks since someone last landed in that floor
+                            // totalage-pOrder[f] = How long have customers been waiting this floor
+                            var score = Math.abs(f - cur)*-10 + (totalage-age[f]);
+                            if(e.pOrder[f]) score += 500*(totalage - e.pOrder[f]);
+                            score -= (f > e.currentOrigin ? e.upCost : e.dnCost); // Rank direction-changes
+                            if(score > bestscore) { bestscore=score; target=f; }
                         }
-                        
-                        // The score is how eager we are to take this particular floor
-                        // Math.abs(f - cur)  = the distance to the current floor.
-                        // totalage-age[f]    = How many ticks since someone last landed in that floor
-                        // totalage-pOrder[f] = How long have customers been waiting this floor
-                        var score = Math.abs(f - cur)*-10 + (totalage-age[f]);
-                        if(e.pOrder[f]) score += 500*(totalage - e.pOrder[f]);
-                        score -= (f > e.currentOrigin ? e.upCost : e.dnCost); // Rank direction-changes
-                        if(score > bestscore) { bestscore=score; target=f; }
                     }
                     // Get the highest ranking candidate, and honor it.
                     e.reschedule(target);
