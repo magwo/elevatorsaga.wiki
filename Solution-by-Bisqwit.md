@@ -15,10 +15,11 @@ Explanation for the algorithm:
         * The longer time since someone last visited that floor, the better the fitness.
         * If our passenger wants to exit in that floor, the longer since that request was made, the better the fitness.
     * The best matching candidate is chosen as a new target floor, and the elevator starts moving towards the target floor.
+    * If there were no candidates, the current source floor is chosen as a candidate. In the beginning of the simulation, the source floor for each elevator is their serial index.
 * Whenever a moving elevator is about to pass a floor, it checks whether to make an unscheduled stop in that floor.
     * If there is a passenger who wants to exit in that floor, make a stop.
     * If an elevator has been summoned in that floor and our current arrows match that request, and no other elevator is currently heading towards that floor, and we have room in the elevator, make a stop. Maximum weight is 0.7 if we have passengers exiting in that floor; 0.3 otherwise.
-* Whenever an elevator arrives in a floor, the summons and passenger-exits are cleared. Additionally, if there is another elevator still heading towards this floor, check the following criteria. If all criteria are met, cancel that elevator's route and have it calculate a new one.
+* Whenever an elevator arrives in a floor, the summons and passenger-exits are cleared, and the current floor is set as a new source floor for that elevator. Additionally, if there is another elevator still heading towards this floor, check the following criteria. If all criteria are met, cancel that elevator's route and have it calculate a new one.
     * The other elevator is not depositing passengers in that floor.
     * The other elevator doesn't have arrow-lights on that we don't also have.
 * Whenever an elevator arrives in a floor, and there remain no passengers, both its arrow lights will light up (passengers will be picked up towards any direction).
