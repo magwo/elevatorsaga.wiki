@@ -3,8 +3,8 @@ Did my best to simulate how real elevators should move.
 Benchmark for #17: 
 
 - Transported/s: 1.98
-- Avg waiting time: 6.5s
-- Max waiting time: 19.0s
+- Avg waiting time: 6.7s
+- Max waiting time: 17.2s
 
 ```javascript
 {
@@ -23,6 +23,18 @@ Benchmark for #17:
         elevator.goingDownIndicator(false);
       }
       elevator.goToFloor(floorNum);
+    }
+
+    var callElevator = function(queue, floorNum) {
+      // if there is an idle elevator, wake it up
+        if (idleElevators.length > 0) {
+          elevator = idleElevators.shift();
+          goToAndSetIndicator(elevator, floorNum);
+        } else {
+          // otherwise add it to the corresponding queue and wait for an elevator to pass
+          if (queue.indexOf(floorNum) < 0) queue.push(floorNum);
+          queue = downQueue.sort();
+        }
     }
 
     _.each(elevators, function(elevator) {
@@ -100,27 +112,11 @@ Benchmark for #17:
     _.each(floors, function(floor) {
 
       floor.on("up_button_pressed", function() {
-        // if there is an idle elevator, wake it up
-        if (idleElevators.length > 0) {
-          elevator = idleElevators.shift();
-          goToAndSetIndicator(elevator, floor.floorNum());
-        } else {
-          // otherwise add this floor to the queue and wait for an elevator to pass
-          if (upQueue.indexOf(floor.floorNum()) < 0) upQueue.push(floor.floorNum());
-          upQueue = upQueue.sort();
-        }
+        callElevator(upQueue, floor.floorNum());
       });
 
       floor.on("down_button_pressed", function() {
-        // if there is an idle elevator, wake it up
-        if (idleElevators.length > 0) {
-          elevator = idleElevators.shift();
-          goToAndSetIndicator(elevator, floor.floorNum());
-        } else {
-          // otherwise add it to the queue and wait for an elevator to pass
-          if (downQueue.indexOf(floor.floorNum()) < 0) downQueue.push(floor.floorNum());
-          downQueue = downQueue.sort();
-        }
+        callElevator(downQueue, floor.floorNum());
       });
     });
 
