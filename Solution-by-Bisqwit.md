@@ -37,6 +37,8 @@ The best matching candidate is chosen as a new target floor, and the elevator de
 
 Whenever an elevator departs, the passengers' destinations are checked. If there is a destination above our current target, we light the up-arrow. If there is a destination below our current target, we light the down-arrow. If we didn't decide to light either arrow, we light both arrows.
 
+Whether the current target is above or below our current position plays no role in the arrow choice.
+
 #### Passing or stopping ####
 
 Whenever a moving elevator is about to pass a floor, it checks whether to make an unscheduled stop in that floor. If a stop is made, the current target is cancelled and that floor is set as a new target.
