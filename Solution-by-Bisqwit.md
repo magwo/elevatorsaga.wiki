@@ -2,7 +2,7 @@
 
 This is my best solution so far. It does utilize the up and down indicators to choose which passengers to pick.
 
-Stats in perpetual demo: after 1000s, 1.99 transported/s, avg wait time of 6.2s, max wait time of 17.3s, 10026 moves, 1986 people transported.
+Stats in perpetual demo: after 1000s, 1.99 transported/s, avg wait time of 6.0s, max wait time of 17.2s, 9570 moves, 1987 people transported.
 
 Approximate success rates:
 
@@ -84,8 +84,6 @@ Whenever an elevator arrives in a floor, the current floor is set as a new sourc
                 e.pOrder = {};  // List of floors where passengers currently want to go.
                 e.currentOrigin = elevno++;  // Where we last stopped.
                 e.currentTarget = -1;        // Our current heading (floor number)
-                e.upCost = 0;   // Cost for moving up (used for rescheduling/direction changes)
-                e.dnCost = 0;   // Cost for moving down
                 e.goingDnIndicator = e.goingDownIndicator; // Create a function alias.
                 e.goingUpIndicator(true); // Start with both up & down indicators shining.
                 e.goingDnIndicator(true);
@@ -110,9 +108,6 @@ Whenever an elevator arrives in a floor, the current floor is set as a new sourc
                     }
                     e.goingUpIndicator(up || !dn);
                     e.goingDnIndicator(dn || !up);
-                    // Update direction-change costs
-                    e.upCost = e.currentTarget > e.currentOrigin ? 0 : 300;
-                    e.dnCost = e.currentTarget < e.currentOrigin ? 0 : 300;
                     // And set a new heading!
                     e.currentTarget = f;
                     if(f >= 0)
@@ -169,9 +164,6 @@ Whenever an elevator arrives in a floor, the current floor is set as a new sourc
                     delete e.pOrder[f];   // Nobody aboard anymore who wants to exit here.
                     e.currentTarget = -1; // We're actually going nowhere right now.
                     e.currentOrigin = f;  // And this is our new point of origin.
-                    // Either way is fine.
-                    e.upCost = 0;
-                    e.dnCost = 0;
                     age[f] = ++totalage;  // Age will be used to prioritize floors.
                     // Check whether some other elevator is heading to this floor
                     elevators.forEach(function(e2){
@@ -205,9 +197,8 @@ Whenever an elevator arrives in a floor, the current floor is set as a new sourc
                             // Math.abs(f - cur)  = the distance to the current floor.
                             // totalage-age[f]    = How many ticks since someone last landed in that floor
                             // totalage-pOrder[f] = How long have customers been waiting this floor
-                            var score = Math.abs(f - cur)*-10 + (totalage-age[f]);
+                            var score = Math.abs(f - cur)*-10 + (totalage-age[f])*1;
                             if(e.pOrder[f]) score += 500*(totalage - e.pOrder[f]);
-                            score -= (f > e.currentOrigin ? e.upCost : e.dnCost); // Rank direction-changes
                             if(score > bestscore) { bestscore=score; target=f; }
                         }
                     }
