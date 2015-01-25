@@ -31,21 +31,21 @@ Candidates are ranked according to fitness, in order of importance:
 * The closer the floor is to where we are now, the better the fitness.
 * The longer it has been since someone last visited that floor, the better the fitness.
 
-The best matching candidate is chosen as a new target floor, and the elevator starts moving towards the target floor. 
+The best matching candidate is chosen as a new target floor, and the elevator starts moving towards the target floor. This ends the idle.
 
-#### Unscheduled stops #### 
+#### Passing or stopping ####
 
 Whenever a moving elevator is about to pass a floor, it checks whether to make an unscheduled stop in that floor. If a stop is made, the current target is cancelled and that floor is set as a new target.
 * If there is a passenger who wants to exit in that floor, make a stop.
 * If an elevator has been summoned in that floor and our current arrows match that request, and no other elevator is currently heading towards that floor, and we have room in the elevator, make a stop. Maximum weight is 0.7 if we have passengers exiting in that floor; 0.3 otherwise.
 
-#### Arrivals ####
+#### Arriving ####
 
 Whenever an elevator arrives in a floor, the current floor is set as a new source floor for that elevator. If there remain no passengers, both its arrow lights will light up (passengers will be picked up towards any direction). Additionally, if there is another elevator still heading towards this floor, and all of the following criteria are met, force the other elevator to cancel its current route and calculate a new one.
 * The other elevator is not depositing passengers in that floor.
 * The other elevator doesn't have arrow-lights on that we don't also have.
 
-#### Departures ####
+#### Departing ####
 
 Whenever an elevator departs, the passengers' destinations are checked. If there is a destination above our current target, we light the up-arrow. If there is a destination below our current target, we light the down-arrow. If we didn't decide to light either arrow, we light both arrows.
 
