@@ -9,7 +9,7 @@ Best benchmarks for Level 17 (@21x) so far:
 * //Max waiting time: 21.6s//
 * **Moves: 9236**
 
-Saves on **moves** and has decent **throughput**, at the expense of //occasional spikes of waiting time//. 
+Saves on **moves** and has decent **throughput**, at the expense of //occasional spikes of max waiting time//. 
 
 Solution is based on simple heuristics:
 # First, find the best candidate for a {{{floor_button_pressed}}} event ({{{scheduleElevatorForFloorButtonEvent(floor, isGoingUp)}}}).
