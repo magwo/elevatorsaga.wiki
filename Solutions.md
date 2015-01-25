@@ -28,4 +28,4 @@ More advanced solutions here.
 * [[Cheng's Solution|Cheng's Solution (Balanced Benchmarks)]] with balanced benchmarks for level 17
 * [[Bisqwit's solution|Solution-by-Bisqwit]] for all levels
 * [Dustin's Solution](https://gist.github.com/dustinbarnes/7944c85e24011105c7c9)
-* [Jayswain's solution](https://github.com/jayswain/elevator_saga_solution)
+* [Jayswain's solution](https://github.com/jayswain/elevator_saga_solution) for 1 - 7
