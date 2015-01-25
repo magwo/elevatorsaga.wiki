@@ -9,8 +9,8 @@ Stats in perpetual demo: after 1000s, 1.99 transported/s, avg wait time of 6.2s,
 Each elevator makes standalone decisions, but they may signal another elevator to change their route.
 
 Whenever an elevator is idle, it picks a new target floor from a set of candidates. Candidates are any floors that match the following criteria:
-* A passenger aboard wants to go there, or someone has summoned the elevator there from the outside, and our current arrows match that request.
-* If summoning is the only criteria, we also check whether some other elevators are currently heading towards that floor. If there is another elevator that is targeting this floor, and is closer to that floor than we are, discard this candidate.
+* A passenger aboard wants to go there, or someone in that floor is summoning an elevator, and our current arrows match that request.
+* Check whether some other elevators are currently heading towards that floor. If there is another elevator that is targeting this floor, and is closer to that floor than we are, and we don't have passengers exiting in that floor, discard this candidate.
 * If there were no candidates, the source floor is chosen as a candidate. In the beginning of the simulation, the serial index of each elevator becomes their source floor.
 
 Candidates are ranked according to fitness, in order of importance:
