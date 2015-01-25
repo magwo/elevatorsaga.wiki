@@ -4,7 +4,7 @@ This is my best solution so far. It does utilize the up and down indicators to c
 
 Stats in perpetual demo: after 1000s, 1.99 transported/s, avg wait time of 6.2s, max wait time of 17.3s, 10026 moves, 1986 people transported.
 
-## Explanation for the algorithm ##
+### Explanation for the algorithm ###
 
 Each elevator makes standalone decisions, but they may signal another elevator to change their route.
 
@@ -30,6 +30,8 @@ Whenever an elevator arrives in a floor, the passenger-exits are cleared, and th
 * The other elevator doesn't have arrow-lights on that we don't also have.
 
 Whenever an elevator departs, the passengers' destinations are checked. If there is a destination above our current target, we light the up-arrow. If there is a destination below our current target, we light the down-arrow. If there are no passengers, we light both arrows.
+
+### Source code ###
 
     {
         /* This is my (Joel Yliluoma's) solution to Elevator Saga at http://play.elevatorsaga.com/ */
