@@ -41,10 +41,11 @@ Whether the current target is above or below our current position plays no role 
 
 #### Passing or stopping ####
 
-Whenever a moving elevator is about to pass a floor, it checks whether to make an unscheduled stop in that floor. * If there is a passenger who wants to exit in that floor, make a stop.
+Whenever a moving elevator is about to pass a floor, it checks whether to make an unscheduled stop in that floor. 
+* If there is a passenger who wants to exit in that floor, make a stop.
 * If an elevator has been summoned in that floor and our current arrows match that request, and no other elevator is currently heading towards that floor, and we have room in the elevator, make a stop. Maximum weight is 0.7 if we have passengers exiting in that floor; 0.3 otherwise.
 
-If a stop is made, the current target is replaced with the new floor: the elevator changes its target while moving. This counts as a departure (under the Departing header).
+If a stop is made, the current target is replaced with the new floor: the elevator changes its target while moving. This counts as a departure, and the arrow lights are recalculated.
 
 #### Arriving ####
 
