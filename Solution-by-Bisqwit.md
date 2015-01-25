@@ -2,7 +2,7 @@
 
 This is my best solution so far. It does utilize the up and down indicators to choose which passengers to pick.
 
-Stats in perpetual demo: after 1000s, 1.99 transported/s, avg wait time of 6.0s, max wait time of 17.2s, 9570 moves, 1987 people transported.
+Stats in perpetual demo: after 1000s, avg wait time of 6.0s, max wait time of 17.2s, 9570 moves, 1987 people transported.
 
 Approximate success rates:
 
@@ -22,7 +22,8 @@ Each elevator makes standalone decisions, but they may signal another elevator t
 Whenever an elevator is idle, it picks a new target floor from a set of candidates. Candidates are any floors that match the following criteria:
 * A passenger aboard wants to go there, or someone in that floor is summoning an elevator, and our current arrows match that request.
 * Check whether some other elevators are currently heading towards that floor. If there is another elevator that is targeting this floor, and is closer to that floor than we are, and we don't have passengers exiting in that floor, discard this candidate.
-* If there were no candidates, the source floor is chosen as a candidate. In the beginning of the simulation, the serial index of each elevator becomes their source floor.
+
+If there were no candidates, the source floor is chosen as a candidate. In the beginning of the simulation, the index of each elevator becomes their source floor. In the beginning of the simulation, both arrows are lit for every elevator.
 
 ##### Candidate floor ranking #####
 
