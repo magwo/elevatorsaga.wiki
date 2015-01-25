@@ -12,14 +12,14 @@ Whenever an elevator is idle, it picks a new target floor; a candidate. Candidat
 * A passenger wants to go there.
 * Or someone has summoned the elevator there from the outside, and our current arrows match that request.
 * If summoning is the only criteria, we must have room in the elevator. Maximum weight is 0.3.
-* If summoning is the only criteria, we also check whether some other elevators are currently heading towards that floor. If there is another elevator that is closer to the target floor than we are, discard this candidate.
+* If summoning is the only criteria, we also check whether some other elevators are currently heading towards that floor. If there is another elevator that is targeting this floor, and is closer to that floor than we are, discard this candidate.
 
-Matching candidates are ranked according to fitness:
+Remaining candidates are ranked according to fitness, in order of importance:
+* If our passenger wants to exit in that floor, the longer they've been waiting, the better the fitness.
 * The closer the floor is to where we are now, the better the fitness.
-* The longer time since someone last visited that floor, the better the fitness.
-* If our passenger wants to exit in that floor, the longer since that request was made, the better the fitness.
+* The longer it has been since someone last visited that floor, the better the fitness.
 
-The best matching candidate is chosen as a new target floor, and the elevator starts moving towards the target floor. If there were no candidates, the current source floor is chosen as a candidate. In the beginning of the simulation, the source floor for each elevator is their serial index.
+If there were no candidates, the source floor is chosen as a candidate. In the beginning of the simulation, the serial index of each elevator becomes their source floor. The best matching candidate is chosen as a new target floor, and the elevator starts moving towards the target floor. 
 
 Whenever a moving elevator is about to pass a floor, it checks whether to make an unscheduled stop in that floor.
 * If there is a passenger who wants to exit in that floor, make a stop.
