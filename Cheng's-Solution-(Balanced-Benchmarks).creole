@@ -6,8 +6,8 @@ Best benchmarks for Level 17 (@21x) so far:
 * Elapsed time: 1000s
 * **Transported/s: 1.99**
 * **Avg waiting time: 6.7s**
-* //Max waiting time: 22.1s//
-* **Moves: 9210**
+* //Max waiting time: 21.6s//
+* **Moves: 9236**
 
 Saves on **moves** and has decent **throughput**, at the expense of //occasional spikes of waiting time//. 
 
