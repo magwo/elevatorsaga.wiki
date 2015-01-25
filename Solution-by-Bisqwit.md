@@ -28,7 +28,7 @@ Whenever an elevator arrives in a floor, the current floor is set as a new sourc
 * The other elevator is not depositing passengers in that floor.
 * The other elevator doesn't have arrow-lights on that we don't also have.
 
-Whenever an elevator departs, the passengers' destinations are checked. If there is a destination above our current target, we light the up-arrow. If there is a destination below our current target, we light the down-arrow. If there are no passengers, we light both arrows.
+Whenever an elevator departs, the passengers' destinations are checked. If there is a destination above our current target, we light the up-arrow. If there is a destination below our current target, we light the down-arrow. If we didn't decide to light either arrow, we light both arrows.
 
 ### Source code ###
 
