@@ -24,7 +24,7 @@ Whenever a moving elevator is about to pass a floor, it checks whether to make a
 * If there is a passenger who wants to exit in that floor, make a stop.
 * If an elevator has been summoned in that floor and our current arrows match that request, and no other elevator is currently heading towards that floor, and we have room in the elevator, make a stop. Maximum weight is 0.7 if we have passengers exiting in that floor; 0.3 otherwise.
 
-Whenever an elevator arrives in a floor, this floor is removed from the list of passenger-exits, and the current floor is set as a new source floor for that elevator. If there remain no passengers, both its arrow lights will light up (passengers will be picked up towards any direction). Then the list of summons is updated according to the arrow lights. Additionally, if there is another elevator still heading towards this floor, and all of the following criteria are met, cancel that elevator's route and force it to calculate a new one.
+Whenever an elevator arrives in a floor, the current floor is set as a new source floor for that elevator. If there remain no passengers, both its arrow lights will light up (passengers will be picked up towards any direction). Additionally, if there is another elevator still heading towards this floor, and all of the following criteria are met, force the other elevator to cancel its current route and calculate a new one.
 * The other elevator is not depositing passengers in that floor.
 * The other elevator doesn't have arrow-lights on that we don't also have.
 
