@@ -4,6 +4,15 @@ This is my best solution so far. It does utilize the up and down indicators to c
 
 Stats in perpetual demo: after 1000s, 1.99 transported/s, avg wait time of 6.2s, max wait time of 17.3s, 10026 moves, 1986 people transported.
 
+Approximate success rates:
+
+    Challenge    1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16
+    Win rate    10  5 10 10 10 *1 *2 10 10 10  8  9  8  3  3  5
+    out of      10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10
+    Type        sp sp sp sp sp mo mo wa wa wa wa wa wa wa wa wa
+
+*) 10/10 if the pop() is enabled.
+
 ### Explanation for the algorithm ###
 
 Each elevator makes standalone decisions, but they may signal another elevator to change their route.
