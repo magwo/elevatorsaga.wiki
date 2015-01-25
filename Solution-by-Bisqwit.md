@@ -9,7 +9,7 @@ Approximate success rates:
     Challenge    1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16
     Win rate    10  5 10 10 10 *1 *2 10 10 10  8  9  8  3  3  5
     out of      10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10
-    Type        sp sp sp sp sp mo mo wa wa wa wa wa wa wa wa wa
+    Type        sp sp sp sp sp mv mv wa wa wa wa wa wa wa wa wa
 
 *) 10/10 if the pop() is enabled.
 
