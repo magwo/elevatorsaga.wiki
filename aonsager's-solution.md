@@ -1,3 +1,5 @@
+Did my best to simulate how real elevators should move.
+
 Benchmark for #17: 
 
 - Transported/s: 1.98
