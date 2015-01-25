@@ -59,7 +59,7 @@ Whenever an elevator arrives in a floor, the current floor is set as a new sourc
     {
         /* This is my (Joel Yliluoma's) solution to Elevator Saga at http://play.elevatorsaga.com/ */
         /* This code plows through all challenges from #1 to #17. However, note:
-         * In challenge #6, you need to change one of the for-loops, below. (Indicated in comments.)
+         * In challenge #6, you need to change one of the limits, below. (Indicated in comments.)
          * In the max-wait challenges, you may need to click Restart a few ones to get better luck.
          */
         /* Check out my programming-related YouTube channel! http://youtube.com/user/Bisqwit */
@@ -68,20 +68,57 @@ Whenever an elevator arrives in a floor, the current floor is set as a new sourc
             var bot=999, top=-999, age={}, totalage=1;
             var summonUp={};  // List of floors where any elevator has been summoned to go up
             var summonDn={};  // List of floors where any elevator has been summoned to go down
+            
+            // Configurable settings:
+            var MaxElevators     = 99;    // Change this number into 1 for challenges #6 and #7
+            var ExplicitSummons  = false; // If true, users can directly summon elevators. Theoretically it decreases latency.
+            var TaskRobbing      = true;  // If true, an elevator can rob the task from another elevator
+            var WaitingCoeff     = 500;   // How much priority on the age of passengers' wishes in scheduling
+            var AgeCoeff         = 1;     // How much priority on the age of floor-visiting in scheduling
+            var DistanceCoeff    = 10;    // How much priority on distance in scheduling
+            var MaxSummonWeight  = 0.3;   // Maximum weight to divert route to pick new passengers
+            var MaxSummonWeight2 = 0.7;   // Same as above, but when we have passengers who'll leave first
+    
+            // verifySummons: Called whenever someone summons an elevator. Only used when ExplicitSummons=true.
+            var verifySummons = ExplicitSummons ? function(f)
+            {
+                // Check whether any elevator is currently coming here.
+                // If not, but there's an elevator moving towards a floor
+                // for no good reason, reassign that elevator to come here.
+                var closestDistance = 999, closest = null, pending = false;
+                elevators.forEach(function(e) {
+                    if(e.currentTarget == f) pending = true; // He's coming right now.
+                    //if(e.pOrder[f]) pending = true;        // He's coming eventually.
+                    if(e.currentTarget >= 0
+                    && !Object.keys(e.pOrder).length
+                    && !summonUp[e.currentTarget]
+                    && !summonDn[e.currentTarget])          // He's not busy.
+                    {
+                        var distance = Math.abs(e.currentFloor() - f);
+                        if(distance < closestDistance)
+                        {
+                            closestDistance = distance;
+                            closest         = e;
+                        }
+                    }
+                })
+                if(!pending && closestDistance < 999)
+                    closest.reschedule(f) // Explicitly summon this elevator in particular
+            } : function(){};
     
             floors.forEach(function(f) {
                 var fn = f.floorNum();
                 // Find top and bottom floors (I thought there might be elevators that only go between certain floors)
                 if(fn > top) top = fn;
                 if(fn < bot) bot = fn;
-                f.on("up_button_pressed",   function() { summonUp[fn] = true } );
-                f.on("down_button_pressed", function() { summonDn[fn] = true } );
+                f.on("up_button_pressed",   function() { summonUp[fn] = true; verifySummons(fn) } );
+                f.on("down_button_pressed", function() { summonDn[fn] = true; verifySummons(fn) } );
                 age[fn] = 0;
             });
-            
+    
             var elevno=0;
-            //elevators.pop(); // uncomment to pass challenges #6 and #7 easily
             elevators.forEach(function(e) { 
+                if(elevno >= MaxElevators) return;
                 e.pOrder = {};  // List of floors where passengers currently want to go.
                 e.currentOrigin = elevno++;  // Where we last stopped.
                 e.currentTarget = -1;        // Our current heading (floor number)
@@ -107,8 +144,8 @@ Whenever an elevator arrives in a floor, the current floor is set as a new sourc
                         if(order > e.currentFloor()) up = true;
                         if(order < e.currentFloor()) dn = true;
                     }
-                    e.goingUpIndicator(up || !dn);
-                    e.goingDnIndicator(dn || !up);
+                    e.goingUpIndicator(up || !dn)
+                    e.goingDnIndicator(dn || !up)
                     // And set a new heading!
                     e.currentTarget = f;
                     if(f >= 0)
@@ -119,7 +156,7 @@ Whenever an elevator arrives in a floor, the current floor is set as a new sourc
                 // couldPickPassengers: Determine whether we could pick passengers in given floor
                 e.couldPickPassengersUp = function(f, robbing)
                 {
-                    if(summonUp[f] && e.goingUpIndicator() && e.loadFactor() < (e.pOrder[f] ? 0.7 : 0.3))
+                    if(summonUp[f] && e.goingUpIndicator() && e.loadFactor() < (e.pOrder[f] ? MaxSummonWeight2 : MaxSummonWeight))
                     {
                         // Check if some other elevator is also acting on this request.
                         var bad = false;
@@ -135,7 +172,7 @@ Whenever an elevator arrives in a floor, the current floor is set as a new sourc
                 };
                 e.couldPickPassengersDn = function(f, robbing)
                 {
-                    if(summonDn[f] && e.goingDnIndicator() && e.loadFactor() < (e.pOrder[f] ? 0.7 : 0.3))
+                    if(summonDn[f] && e.goingDnIndicator() && e.loadFactor() < (e.pOrder[f] ? MaxSummonWeight2 : MaxSummonWeight))
                     {
                         // Check if some other elevator is also acting on this request.
                         var bad = false;
@@ -189,17 +226,20 @@ Whenever an elevator arrives in a floor, the current floor is set as a new sourc
                     {
                         // Ignore requests to go to a floor we're already in, unless we're currently moving
                         if(f == cur && e.currentTarget == -1) { continue; }
-                        // Ignore requests that someone else is already handling, unless only we can
+                        // Deal with a request only on three conditions:
+                        // - Our passenger wants to go there
+                        // - An elevator has been summoned there and nobody else is doing it
+                        // - Someone else is doing it, but we're in a better position to do it (task robbing)
                         if(e.pOrder[f]
-                        || e.couldPickPassengersUp(f,true)
-                        || e.couldPickPassengersDn(f,true))
+                        || e.couldPickPassengersUp(f, TaskRobbing)
+                        || e.couldPickPassengersDn(f, TaskRobbing))
                         {
                             // The score is how eager we are to take this particular floor
-                            // Math.abs(f - cur)  = the distance to the current floor.
-                            // totalage-age[f]    = How many ticks since someone last landed in that floor
-                            // totalage-pOrder[f] = How long have customers been waiting this floor
-                            var score = Math.abs(f - cur)*-10 + (totalage-age[f])*1;
-                            if(e.pOrder[f]) score += 500*(totalage - e.pOrder[f]);
+                            //   Math.abs(f - cur)  = the distance to the current floor.
+                            //   totalage-age[f]    = How many ticks since someone last landed in that floor
+                            //   totalage-pOrder[f] = How long have customers been waiting this floor
+                            var score = (totalage-age[f])*AgeCoeff - Math.abs(f - cur)*DistanceCoeff;
+                            if(e.pOrder[f]) score += WaitingCoeff*(totalage - e.pOrder[f]);
                             if(score > bestscore) { bestscore=score; target=f; }
                         }
                     }
