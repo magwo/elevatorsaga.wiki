@@ -1,6 +1,6 @@
 This is my best solution so far. It does utilize the up and down indicators to choose which passengers to pick.
 
-Stats in perpetual demo: after 1000s, 1.99 transported/s, avg wait time of 6.6s, max wait time of 17.7s, 9198 moves, 1987 people transported.
+Stats in perpetual demo: after 1000s, 1.99 transported/s, avg wait time of 6.2s, max wait time of 17.3s, 10026 moves, 1986 people transported.
 
     {
         /* This is my (Joel Yliluoma's) solution to Elevator Saga at http://play.elevatorsaga.com/ */
@@ -25,39 +25,23 @@ Stats in perpetual demo: after 1000s, 1.99 transported/s, avg wait time of 6.6s,
                 age[fn] = 0;
             });
             
-            var numElevatorsHandlingUpSummon = function(f)
-            {
-                var sum = 0;
-                elevators.forEach(function(e) { if(e.currentTarget == f && e.goingUpIndicator()) ++sum });
-                return sum
-            };
-            var numElevatorsHandlingDnSummon = function(f)
-            {
-                var sum = 0;
-                elevators.forEach(function(e) { if(e.currentTarget == f && e.goingDnIndicator()) ++sum });
-                return sum
-            };
-    
             var elevno=0;
             //elevators.pop(); // uncomment to pass challenges #6 and #7 easily
             elevators.forEach(function(e) { 
-                e.goingDnIndicator = e.goingDownIndicator; // Create a function alias.
-                // Keep both up & down indicators always shining. Turns out that in practice,
-                // you will never want passengers to abstain from entering if the elevator is not full.
-                e.elevatorNo = elevno;
-                e.goingUpIndicator(true);
-                e.goingDnIndicator(true);
                 e.pOrder = {};  // List of floors where passengers currently want to go.
                 e.currentOrigin = elevno++;  // Where we last stopped.
-                e.currentTarget = -1; // Our current heading (floor number)
-                e.upCost   = 0; // Cost for moving up (used for reschedulingg/direction changes)
-                e.dnCost = 0; // Cost for moving down
+                e.currentTarget = -1;        // Our current heading (floor number)
+                e.upCost = 0;   // Cost for moving up (used for rescheduling/direction changes)
+                e.dnCost = 0;   // Cost for moving down
+                e.goingDnIndicator = e.goingDownIndicator; // Create a function alias.
+                e.goingUpIndicator(true); // Start with both up & down indicators shining.
+                e.goingDnIndicator(true);
+                // pOrder records passengers' wishes and the time of their request.
                 e.on("floor_button_pressed", function(f){ e.pOrder[f] = totalage++; });
                 // reschedule: Cancel whereever the elevator is currently heading
                 //             f: New floor number (-1 = choose with algorithm)
                 e.reschedule = function(f)
                 {
-                    //console.log("Elevator " + e.elevatorNo + " rescheduled from " + e.currentOrigin + "->" + e.currentTarget + " to " + f, summoned, e.pOrder)
                     // Cancel the current target
                     e.destinationQueue = [];
                     // Calculate which passengers we would like to pick
@@ -67,7 +51,7 @@ Stats in perpetual demo: after 1000s, 1.99 transported/s, avg wait time of 6.6s,
                     var up = false, dn = false;
                     for(var order in e.pOrder)
                     {
-                        if(order == f) continue;
+                        if(order == f) continue; // Ignore the current heading
                         if(order > e.currentFloor()) up = true;
                         if(order < e.currentFloor()) dn = true;
                     }
@@ -83,21 +67,43 @@ Stats in perpetual demo: after 1000s, 1.99 transported/s, avg wait time of 6.6s,
                     else
                         e.trigger("idle"); // Calculate a new target
                 };
+                // couldPickPassengers: Determine whether we could pick passengers in given floor
+                e.couldPickPassengersUp = function(f, ignore_others)
+                {
+                    if(summonUp[f] && e.goingUpIndicator() && e.loadFactor() < (e.pOrder[f] ? 0.7 : 0.3))
+                    {
+                        if(ignore_others) return true;
+                        // If some other elevator is already on it, don't take it
+                        var sum = 0;
+                        elevators.forEach(function(e2) { if(e2.currentTarget == f && e2.goingUpIndicator()) ++sum });
+                        if(!sum) return true;
+                    }
+                    return false;
+                };
+                e.couldPickPassengersDn = function(f, ignore_others)
+                {
+                    if(summonDn[f] && e.goingDnIndicator() && e.loadFactor() < (e.pOrder[f] ? 0.7 : 0.3))
+                    {
+                        if(ignore_others) return true;
+                        // If some other elevator is already on it, don't take it
+                        var sum = 0;
+                        elevators.forEach(function(e2) { if(e2.currentTarget == f && e2.goingDnIndicator()) ++sum });
+                        if(!sum) return true;
+                    }
+                    return false;
+                };
                 e.on("passing_floor", function(f,dir) {
                     // If we're passing by a floor, check if there's
                     // a good reason to make an unscheduled stop there
                     if(f == e.currentTarget) return;
                     if(e.pOrder[f]    // If the elevator must stop in this floor (but is currently heading some other floor)
-                    || ((e.loadFactor() < (e.pOrder[f] ? 0.7 : 0.3)) // Are we likely able to pick up passengers?
-                      && ( (summonUp[f] && !numElevatorsHandlingUpSummon()) // Summoned and nobody else is handling it?
-                        || (summonDn[f] && !numElevatorsHandlingDnSummon())
-                      )) )
+                    || e.couldPickPassengersDn(f,false)
+                    || e.couldPickPassengersUp(f,false))
                     {
                         e.reschedule(f);
                     }
                 });
                 e.on("stopped_at_floor", function(f) {
-                    //console.log("Elevator " + e.elevatorNo + " stopped at floor "+f+"; summoned=",summoned)
                     // We have arrived at this floor.
                     if(e.goingUpIndicator()) delete summonUp[f]; // Elevator is no longer summoned here.
                     if(e.goingDnIndicator()) delete summonDn[f];
@@ -125,39 +131,38 @@ Stats in perpetual demo: after 1000s, 1.99 transported/s, avg wait time of 6.6s,
                 e.on("idle", function(){
                     var cur = e.currentFloor(),  bestscore=-1e30, target = e.currentOrigin;
                     // Pick a target. Evaluate each floor.
-                    var evaluateOrders = function(orders) { for(var order in orders)
+                    for(var f = bot; f <= top; ++f)
                     {
                         // Ignore requests to go to a floor we're already in, unless we're currently moving
-                        if(order == cur && e.currentTarget == -1) { continue; }
+                        if(f == cur && e.currentTarget == -1) { continue; }
                         // Ignore requests that someone else is already handling, unless only we can
-                        if(!e.pOrder[order])
+                        if(!e.pOrder[f])
                         {
+                            // Ignore floor if there's nothing we can do there
+                            if(!e.couldPickPassengersUp(f,true)
+                            && !e.couldPickPassengersDn(f,true))
+                                continue;
                             // Check if we're closer to the target floor than whoever is handling it
                             // If we are, consider robbing the task
                             var competition = top*5;
                             elevators.forEach(function(e2){
                                // They are, and it's not because they have passengers leaving there.
-                               if(e2.currentTarget == order && !e2.pOrder[order])
-                                   competition = Math.min(competition, Math.abs(order - e2.currentFloor()));
+                               if(e2.currentTarget == f && !e2.pOrder[f])
+                                   competition = Math.min(competition, Math.abs(f - e2.currentFloor()));
                             });
                             // Ignore task if they are better equipped to deal with it
-                            if(competition < Math.abs(order - e.currentFloor())) continue;
+                            if(competition < Math.abs(f - e.currentFloor())) continue;
                         }
                         
                         // The score is how eager we are to take this particular floor
-                        // Math.abs(order - cur)  = the distance to the current floor.
-                        // totalage-age[order]    = How many ticks since someone last landed in that floor
-                        // totalage-pOrder[order] = How long have customers been waiting this floor
-                        var score = Math.abs(order - cur)*-10 + (totalage-age[order]);
-                        if(e.pOrder[order]) score += 500*(totalage - e.pOrder[order]);
-                        score -= (order > e.currentOrigin ? e.upCost : e.dnCost); // Rank direction-changes
-                        if(score > bestscore) { bestscore=score; target=order; }
-                    }};
-                    // Consider passengers' wishes only if there are enough passengers.
-                    if(e.loadFactor() > 0.0) evaluateOrders(e.pOrder);
-                    // Consider summons only if we're quite empty.
-                    if(e.loadFactor() < 0.8 && e.goingUpIndicator()) evaluateOrders(summonUp);
-                    if(e.loadFactor() < 0.8 && e.goingDnIndicator()) evaluateOrders(summonDn);
+                        // Math.abs(f - cur)  = the distance to the current floor.
+                        // totalage-age[f]    = How many ticks since someone last landed in that floor
+                        // totalage-pOrder[f] = How long have customers been waiting this floor
+                        var score = Math.abs(f - cur)*-10 + (totalage-age[f]);
+                        if(e.pOrder[f]) score += 500*(totalage - e.pOrder[f]);
+                        score -= (f > e.currentOrigin ? e.upCost : e.dnCost); // Rank direction-changes
+                        if(score > bestscore) { bestscore=score; target=f; }
+                    }
                     // Get the highest ranking candidate, and honor it.
                     e.reschedule(target);
                 });
