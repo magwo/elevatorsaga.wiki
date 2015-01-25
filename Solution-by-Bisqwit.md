@@ -70,14 +70,15 @@ Whenever an elevator arrives in a floor, the current floor is set as a new sourc
             var summonDn={};  // List of floors where any elevator has been summoned to go down
             
             // Configurable settings:
-            var MaxElevators     = 99;    // Change this number into 1 for challenges #6 and #7
-            var ExplicitSummons  = false; // If true, users can directly summon elevators. Theoretically it decreases latency.
-            var TaskRobbing      = true;  // If true, an elevator can rob the task from another elevator
-            var WaitingCoeff     = 500;   // How much priority on the age of passengers' wishes in scheduling
-            var AgeCoeff         = 1;     // How much priority on the age of floor-visiting in scheduling
-            var DistanceCoeff    = 10;    // How much priority on distance in scheduling
-            var MaxSummonWeight  = 0.3;   // Maximum weight to divert route to pick new passengers
-            var MaxSummonWeight2 = 0.7;   // Same as above, but when we have passengers who'll leave first
+            var MaxElevators      = 99;    // Change this number into 1 for challenges #6 and #7
+            var ExplicitSummons   = false; // If true, users can directly summon elevators. Theoretically it decreases latency.
+            var TaskRobbing       = true;  // If true, an elevator can rob the task from another elevator
+            var WaitingCoeff      = 500;   // How much priority on the age of passengers' wishes in scheduling
+            var AgeCoeff          = 1;     // How much priority on the age of floor-visiting in scheduling
+            var DistanceCoeff     = 10;    // How much priority on distance in scheduling
+            var MaxSummonWeight   = 0.3;   // Maximum weight to divert route to pick new passengers
+            var MaxSummonWeight2  = 0.7;   // Same as above, but when we have passengers who'll leave first
+            var UtilizeIndicators = true;  // Set to false to ignore arrow indicators.
     
             // verifySummons: Called whenever someone summons an elevator. Only used when ExplicitSummons=true.
             var verifySummons = ExplicitSummons ? function(f)
@@ -125,27 +126,28 @@ Whenever an elevator arrives in a floor, the current floor is set as a new sourc
                 e.goingDnIndicator = e.goingDownIndicator; // Create a function alias.
                 e.goingUpIndicator(true); // Start with both up & down indicators shining.
                 e.goingDnIndicator(true);
-                // pOrder records passengers' wishes and the time of their request.
-                e.on("floor_button_pressed", function(f){ e.pOrder[f] = totalage++; });
                 // reschedule: Cancel whereever the elevator is currently heading
                 //             f: New floor number (-1 = choose with algorithm)
                 e.reschedule = function(f)
                 {
                     // Cancel the current target
                     e.destinationQueue = [];
-                    // Calculate which passengers we would like to pick
-                    // - If we have a pOrder that is above current floor, set up-indicator
-                    // - If we have a pOrder that is below current floor, set dn-indicator
-                    // - If we don't have any pOrders at all, set both indicators
-                    var up = false, dn = false;
-                    for(var order in e.pOrder)
+                    if(UtilizeIndicators)
                     {
-                        if(order == f) continue; // Ignore the current heading
-                        if(order > e.currentFloor()) up = true;
-                        if(order < e.currentFloor()) dn = true;
+                        // Calculate which passengers we would like to pick
+                        // - If we have a pOrder that is above current floor, set up-indicator
+                        // - If we have a pOrder that is below current floor, set dn-indicator
+                        // - If we don't have any pOrders at all, set both indicators
+                        var up = false, dn = false;
+                        for(var order in e.pOrder)
+                        {
+                            if(order == f) continue; // Ignore the current heading
+                            if(order > e.currentFloor()) up = true;
+                            if(order < e.currentFloor()) dn = true;
+                        }
+                        e.goingUpIndicator(up || !dn)
+                        e.goingDnIndicator(dn || !up)
                     }
-                    e.goingUpIndicator(up || !dn)
-                    e.goingDnIndicator(dn || !up)
                     // And set a new heading!
                     e.currentTarget = f;
                     if(f >= 0)
@@ -154,15 +156,16 @@ Whenever an elevator arrives in a floor, the current floor is set as a new sourc
                         e.trigger("idle"); // Calculate a new target
                 };
                 // couldPickPassengers: Determine whether we could pick passengers in given floor
-                e.couldPickPassengersUp = function(f, robbing)
+                e.couldPickPassengers = function(f, robbing, summoned, indicator)
                 {
-                    if(summonUp[f] && e.goingUpIndicator() && e.loadFactor() < (e.pOrder[f] ? MaxSummonWeight2 : MaxSummonWeight))
+                    var maxLoad = (e.pOrder[f] ? MaxSummonWeight2 : MaxSummonWeight);
+                    if(summoned[f] && indicator(e) && e.loadFactor() < maxLoad)
                     {
                         // Check if some other elevator is also acting on this request.
                         var bad = false;
                         elevators.forEach(function(e2) {
                             // Even if they are, but they are farther than we are, consider robbing their task.
-                            if(e2.currentTarget == f && e2.goingUpIndicator()
+                            if(e2.currentTarget == f && indicator(e2)
                             && (!robbing || e2.pOrder[f] || Math.abs(e2.currentFloor() - f) < Math.abs(e.currentFloor() - f)))
                                 bad = true;
                          });
@@ -170,22 +173,11 @@ Whenever an elevator arrives in a floor, the current floor is set as a new sourc
                     }
                     return false;
                 };
-                e.couldPickPassengersDn = function(f, robbing)
-                {
-                    if(summonDn[f] && e.goingDnIndicator() && e.loadFactor() < (e.pOrder[f] ? MaxSummonWeight2 : MaxSummonWeight))
-                    {
-                        // Check if some other elevator is also acting on this request.
-                        var bad = false;
-                        elevators.forEach(function(e2) {
-                            // Even if they are, but they are farther than we are, consider robbing their task.
-                            if(e2.currentTarget == f && e2.goingDnIndicator()
-                            && (!robbing || e2.pOrder[f] || Math.abs(e2.currentFloor() - f) < Math.abs(e.currentFloor() - f)))
-                                bad = true;
-                         });
-                        if(!bad) return true;
-                    }
-                    return false;
-                };
+                e.couldPickPassengersUp = function(f,r) { return e.couldPickPassengers(f,r,summonUp, function(obj){return obj.goingUpIndicator()}) }
+                e.couldPickPassengersDn = function(f,r) { return e.couldPickPassengers(f,r,summonDn, function(obj){return obj.goingDnIndicator()}) }
+    
+                e.on("floor_button_pressed", function(f) { e.pOrder[f] = totalage++ });
+    
                 e.on("passing_floor", function(f,dir) {
                     // If we're passing by a floor, check if there's/ a good reason to make an unscheduled stop there.
                     // However, don't rob another elevator, or the candidate scoring in idle() is for nothing.
