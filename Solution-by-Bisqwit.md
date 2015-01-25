@@ -7,11 +7,11 @@ Stats in perpetual demo: after 1000s, avg wait time of 6.0s, max wait time of 17
 Approximate success rates:
 
     Challenge    1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16
-    Win rate    10  5 10 10 10 *1 *2 10 10 10  8  9  8  3  3  5
+    Win rate    10  8 10 10 10 *1 *2 10 10 10  8  9  8  3  3  5
     out of      10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10
     Type        sp sp sp sp sp mv mv wa wa wa wa wa wa wa wa wa
 
-*) 10/10 if the pop() is enabled.
+*) Much better than that if the special case for #6 and #7 is enabled.
 
 ### Explanation for the algorithm ###
 
