@@ -1,31 +1,35 @@
+# Bisqwit's elevator algorithm #
+
 This is my best solution so far. It does utilize the up and down indicators to choose which passengers to pick.
 
 Stats in perpetual demo: after 1000s, 1.99 transported/s, avg wait time of 6.2s, max wait time of 17.3s, 10026 moves, 1986 people transported.
 
-Explanation for the algorithm:
-* Each elevator makes standalone decisions, but they may signal another elevator to change their route.
-* Whenever an elevator is idle, it picks a new target floor; a candidate.
-    * Candidates are any floors that match the following criteria:
-        * A passenger wants to go there.
-        * Or someone has summoned the elevator there from the outside, and our current arrows match that request.
-        * If summoning is the only criteria, we must have room in the elevator. Maximum weight is 0.3.
-        * If summoning is the only criteria, we also check whether some other elevators are currently heading towards that floor. If there is another elevator that is closer to the target floor than we are, discard this candidate.
-    * Matching candidates are ranked according to fitness:
-        * The closer the floor is to where we are now, the better the fitness.
-        * The longer time since someone last visited that floor, the better the fitness.
-        * If our passenger wants to exit in that floor, the longer since that request was made, the better the fitness.
-    * The best matching candidate is chosen as a new target floor, and the elevator starts moving towards the target floor.
-    * If there were no candidates, the current source floor is chosen as a candidate. In the beginning of the simulation, the source floor for each elevator is their serial index.
-* Whenever a moving elevator is about to pass a floor, it checks whether to make an unscheduled stop in that floor.
-    * If there is a passenger who wants to exit in that floor, make a stop.
-    * If an elevator has been summoned in that floor and our current arrows match that request, and no other elevator is currently heading towards that floor, and we have room in the elevator, make a stop. Maximum weight is 0.7 if we have passengers exiting in that floor; 0.3 otherwise.
-* Whenever an elevator arrives in a floor, the summons and passenger-exits are cleared, and the current floor is set as a new source floor for that elevator. Additionally, if there is another elevator still heading towards this floor, check the following criteria. If all criteria are met, cancel that elevator's route and have it calculate a new one.
-    * The other elevator is not depositing passengers in that floor.
-    * The other elevator doesn't have arrow-lights on that we don't also have.
-* Whenever an elevator arrives in a floor, and there remain no passengers, both its arrow lights will light up (passengers will be picked up towards any direction).
-* Whenever an elevator departs, the passengers' destinations are checked. If there is a destination above our current target, we light the up-arrow. If there is a destination below our current target, we light the down-arrow. If there are no passengers, we light both arrows.
+## Explanation for the algorithm ##
 
-end list.
+Each elevator makes standalone decisions, but they may signal another elevator to change their route.
+
+Whenever an elevator is idle, it picks a new target floor; a candidate. Candidates are any floors that match the following criteria:
+* A passenger wants to go there.
+* Or someone has summoned the elevator there from the outside, and our current arrows match that request.
+* If summoning is the only criteria, we must have room in the elevator. Maximum weight is 0.3.
+* If summoning is the only criteria, we also check whether some other elevators are currently heading towards that floor. If there is another elevator that is closer to the target floor than we are, discard this candidate.
+
+Matching candidates are ranked according to fitness:
+* The closer the floor is to where we are now, the better the fitness.
+* The longer time since someone last visited that floor, the better the fitness.
+* If our passenger wants to exit in that floor, the longer since that request was made, the better the fitness.
+
+The best matching candidate is chosen as a new target floor, and the elevator starts moving towards the target floor. If there were no candidates, the current source floor is chosen as a candidate. In the beginning of the simulation, the source floor for each elevator is their serial index.
+
+Whenever a moving elevator is about to pass a floor, it checks whether to make an unscheduled stop in that floor.
+* If there is a passenger who wants to exit in that floor, make a stop.
+* If an elevator has been summoned in that floor and our current arrows match that request, and no other elevator is currently heading towards that floor, and we have room in the elevator, make a stop. Maximum weight is 0.7 if we have passengers exiting in that floor; 0.3 otherwise.
+
+Whenever an elevator arrives in a floor, the passenger-exits are cleared, and the current floor is set as a new source floor for that elevator. If there remain no passengers, both its arrow lights will light up (passengers will be picked up towards any direction). Then the list of summons is updated according to the arrow lights. Additionally, if there is another elevator still heading towards this floor, and all of the following criteria are met, cancel that elevator's route and force it to calculate a new one.
+* The other elevator is not depositing passengers in that floor.
+* The other elevator doesn't have arrow-lights on that we don't also have.
+
+Whenever an elevator departs, the passengers' destinations are checked. If there is a destination above our current target, we light the up-arrow. If there is a destination below our current target, we light the down-arrow. If there are no passengers, we light both arrows.
 
     {
         /* This is my (Joel Yliluoma's) solution to Elevator Saga at http://play.elevatorsaga.com/ */
