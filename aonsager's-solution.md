@@ -1,8 +1,8 @@
 Benchmark for #17: 
 
-Transported/s: 1.98
-Avg waiting time: 6.5s
-Max waiting time: 19.0s
+- Transported/s: 1.98
+- Avg waiting time: 6.5s
+- Max waiting time: 19.0s
 
 ```javascript
 {
