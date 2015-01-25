@@ -1,4 +1,4 @@
-Currently fails for 14, 15 marginally, requires fast speed (8x, 13x) to pass 13. 
+Currently fails for 14, 15 marginally. 
 
 Best benchmarks for Level 17 (@21x) so far:
 
