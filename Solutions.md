@@ -29,3 +29,4 @@ More advanced solutions here.
 * [[Bisqwit's solution|Solution-by-Bisqwit]] for all levels
 * [Dustin's Solution](https://gist.github.com/dustinbarnes/7944c85e24011105c7c9)
 * [Jayswain's solution](https://github.com/jayswain/elevator_saga_solution) for 1 - 7
+* [xoqem's solution](https://github.com/xoqem/ElevatorSagaSolution) for all levels (though not optimized for number of moves)
