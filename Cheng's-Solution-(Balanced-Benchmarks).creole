@@ -2,13 +2,13 @@ Pass all levels but 14. Level 13, 15 may require multiple tries to pass.
 
 Benchmarks for Level 17 (@21x):
 
-(all benchmarks of the best/usually runs happened during 1 run, not the best/most common benchmarks from different runs)
-* Transported: best 1995, usually ~~1993, range 1990 - 1995
+(all benchmarks of the best/average runs happened during 1 run, not the best/average benchmarks from different runs)
+* Transported: best 1995, average ~~1993, range 1990 - 1995
 * Elapsed time: 1000s
-* Transported/s: best 1.99, usually ~~1.99, range 1.98 - 1.99
-* Avg waiting time: best 6.7s, usually ~~6.7, range 6.7 - 6.9
-* Max waiting time: best 20.1s, usually ~~21.9, range 20.1 - 25.7
-* Moves: best 9236, usually ~~9326, range 9236 - 9521
+* Transported/s: best 1.99, average ~~1.99, range 1.98 - 1.99
+* Avg waiting time: best 6.7s, average ~~6.7, range 6.7 - 6.9
+* Max waiting time: best 20.1s, average ~~21.9, range 20.1 - 25.7
+* Moves: best 9236, average ~~9326, range 9236 - 9521
 
 
 Saves on **moves** and has decent **throughput**, at the expense of occasional spikes of max waiting time. 
