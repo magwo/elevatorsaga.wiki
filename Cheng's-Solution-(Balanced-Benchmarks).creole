@@ -2,7 +2,7 @@ Pass all levels but 14, 15.
 
 Benchmarks for Level 17 (@21x):
 
-(all benchmarks of the best/most common runs happened during 1 run, not the best/most common benchmarks from different runs)
+(all benchmarks of the best/usually runs happened during 1 run, not the best/most common benchmarks from different runs)
 * Transported: best 1995, usually ~~1993, range 1990 - 1995
 * Elapsed time: 1000s
 * Transported/s: best 1.99, usually ~~1.99, range 1.98 - 1.99
