@@ -1,4 +1,4 @@
-Pass all levels but 14, 15.
+Pass all levels but 14. Level 13, 15 may require multiple tries to pass.
 
 Benchmarks for Level 17 (@21x):
 
