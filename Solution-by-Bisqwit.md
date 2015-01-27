@@ -63,12 +63,12 @@ Whenever an elevator arrives in a floor, the current floor is set as a new sourc
          * In the max-wait challenges, you may need to click Restart a few ones to get better luck.
          */
         /* Check out my programming-related YouTube channel! http://youtube.com/user/Bisqwit */
-        
+    
         init: function(elevators, floors) {
             var bot=999, top=-999, age={}, totalage=1;
             var summonUp={};  // List of floors where any elevator has been summoned to go up
             var summonDn={};  // List of floors where any elevator has been summoned to go down
-            
+    
             // Configurable settings:
             var MaxElevators      = 99;    // Change this number into 1 for challenges #6 and #7
             var ExplicitSummons   = false; // If true, users can directly summon elevators. Theoretically it decreases latency.
@@ -79,6 +79,7 @@ Whenever an elevator arrives in a floor, the current floor is set as a new sourc
             var MaxSummonWeight   = 0.3;   // Maximum weight to divert route to pick new passengers
             var MaxSummonWeight2  = 0.7;   // Same as above, but when we have passengers who'll leave first
             var UtilizeIndicators = true;  // Set to false to ignore arrow indicators.
+            var ForceReroute      = true;  // Whether to signal other elevators to reroute if we arrive first
     
             // verifySummons: Called whenever someone summons an elevator. Only used when ExplicitSummons=true.
             var verifySummons = ExplicitSummons ? function(f)
@@ -196,14 +197,15 @@ Whenever an elevator arrives in a floor, the current floor is set as a new sourc
                     e.currentOrigin = f;  // And this is our new point of origin.
                     age[f] = ++totalage;  // Age will be used to prioritize floors.
                     // Check whether some other elevator is heading to this floor
-                    elevators.forEach(function(e2){
-                        // They are, and it's not because they have passengers leaving there.
-                        if(e2.currentTarget == f && !e2.pOrder[f]
-                        && e.goingUpIndicator() >= e2.goingUpIndicator()
-                        && e.goingDnIndicator() >= e2.goingDnIndicator())
-                        {
-                            e2.reschedule(-1);
-                        }
+                    if(ForceReroute)
+                        elevators.forEach(function(e2){
+                            // They are, and it's not because they have passengers leaving there.
+                            if(e2.currentTarget == f && !e2.pOrder[f]
+                            && e.goingUpIndicator() >= e2.goingUpIndicator()
+                            && e.goingDnIndicator() >= e2.goingDnIndicator())
+                            {
+                                e2.reschedule(-1);
+                            }
                     });
                     // If we don't have any passengers anymore, set both indicators
                     if(!Object.keys(e.pOrder).length) { e.goingUpIndicator(true); e.goingDnIndicator(true); }
