@@ -270,13 +270,13 @@ Stats (version 1.3.1): 2471 transported, avg. wait 11.9s, max wait 34.0s, 7338 m
                 // Then, reschedule the elevator that would most benefit from a route change.
                 for(var round=0; round<100; ++round)
                 {
-                    var bestBenefit = {score:-1e9, elevator:null, target:-1}
+                    var bestBenefit = {score:0, elevator:null, target:-1}
                     elevators.forEach(function(e) {
                         var choices = {}
                         floors.forEach(function(f) {
                             var fn = f.floorNum(), score = 0;
                             // Sum the total age of passengers' wishes to go to this floor
-                            if(e.wishes[fn]) score += 10*Math.pow(timer-e.wishes[fn], 1.4);
+                            if(e.wishes[fn]) score += 10*Math.pow(timer-e.wishes[fn], 2);
                             // Sum the summons to this floor, if we can handle it
                             var free = Math.max(0, (e.wishes[fn] ? 0.7 : 0.3) - e.loadFactor());
                             if(e.goingUpIndicator() && summonUp[fn])   score += 4*Math.pow(timer-summonUp[fn], 1.4) * free;
@@ -328,23 +328,23 @@ Stats (version 1.3.1): 2471 transported, avg. wait 11.9s, max wait 34.0s, 7338 m
                     e.pending_reschedule = function() { e.destinationQueue = []; e.goToFloor(fn); e.pending_reschedule = function() {} }
                 };
                 // UpdateArrows: Update the arrow indicators for the elevator.
-                e.updateArrows = function() {
+                e.updateArrows = function(whence) {
                     var up = false, dn = false;
-                    if(e.currentTarget != -1)
-                        wishes.forEach(function(fn) {
-                            if(fn != e.currentTarget && fn > e.currentTarget) up = true;
-                            if(fn != e.currentTarget && fn < e.currentTarget) dn = true;
-                        });
+                    for(fn in e.wishes) {
+                        if(fn == e.currentTarget) continue;
+                        if(fn > whence) up = true;
+                        if(fn < whence) dn = true;
+                    }
                     e.goingUpIndicator(up || !dn);
                     e.goingDownIndicator(dn || !up);
                 }
                 e.on("idle", function()            { e.currentTarget = -1; updateNearest(); updateSchedules() })
-                e.on("passing_floor", function(fn) { updateNearest(); e.nearestFloor = fn; updateSchedules() })
+                e.on("passing_floor", function(fn) { e.updateArrows(e.currentTarget); updateNearest(); e.nearestFloor = fn; updateSchedules() })
                 e.on("stopped_at_floor", function(fn) {
                     delete e.wishes[fn]; 
                     e.currentTarget = -1; // state: idle
                     e.currentOrigin = fn;
-                    e.updateArrows();
+                    e.updateArrows(e.currentOrigin);
                     if(e.goingUpIndicator()) delete summonUp[fn];
                     if(e.goingDownIndicator()) delete summonDn[fn];
                     // Don't run updateSchedules() here; idle() will be called immediately hereafter anyway.
