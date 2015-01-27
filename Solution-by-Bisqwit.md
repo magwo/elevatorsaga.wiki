@@ -1,5 +1,7 @@
 # Bisqwit's elevator algorithm #
 
+(Scroll below to also see my Global scheduler algorithm)
+
 This is my best solution so far. It does utilize the up and down indicators to choose which passengers to pick.
 
 Stats in perpetual demo (before version 1.3.0): after 1000s, avg wait time of 6.0s, max wait time of 17.2s, 9570 moves, 1987 people transported.
