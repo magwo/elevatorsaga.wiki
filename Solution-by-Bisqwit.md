@@ -248,3 +248,112 @@ Whenever an elevator arrives in a floor, the current floor is set as a new sourc
             // We normally don't need to do anything here
         }
     }
+
+# A global-scheduler algorithm
+
+I also tried creating a global scheduler algorithm. It isn't very good yet though.
+
+Stats (version 1.3.1): 2471 transported, avg. wait 11.9s, max wait 34.0s, 7338 moves
+
+    {
+        update: function(dt, elevators, floors) {},
+        init: function(elevators, floors) {
+            var timer = 1;                    // Global timer.
+            var summonUp = {}, summonDn = {}; // Where elevator has been summoned. {floor:timer}
+            var updateSchedules = function() {
+                // Goals: For each "idle" elevator (currentTarget = -1),
+                //        a new target _must_ be assigned to keep the machine running.
+                //        For every other elevator, a new target _may_ be assigned.
+                //        Targets are assigned using e.reschedule(targetfloornumber).
+                // For every elevator, evaluate each floor as a candidate new target.
+                // Then, reschedule the elevator that would most benefit from a route change.
+                for(var round=0; round<100; ++round)
+                {
+                    var bestBenefit = {score:-1e9, elevator:null, target:-1}
+                    elevators.forEach(function(e) {
+                        var choices = {}
+                        floors.forEach(function(f) {
+                            var fn = f.floorNum(), score = 0;
+                            // Sum the total age of passengers' wishes to go to this floor
+                            if(e.wishes[fn]) score += 10*Math.pow(timer-e.wishes[fn], 1.4);
+                            // Sum the summons to this floor, if we can handle it
+                            var free = Math.max(0, (e.wishes[fn] ? 0.7 : 0.3) - e.loadFactor());
+                            if(e.goingUpIndicator() && summonUp[fn])   score += 4*Math.pow(timer-summonUp[fn], 1.4) * free;
+                            if(e.goingDownIndicator() && summonDn[fn]) score += 4*Math.pow(timer-summonDn[fn], 1.4) * free;
+                            // Subtract the number of elevators going to this floor,
+                            // each multiplied by their remaining distance
+                            if(!e.wishes[fn])
+                                elevators.forEach(function(e2) {
+                                    if(e2.currentTarget == fn && e.elevatorNumber != e2.elevatorNumber
+                                    && (!summonUp[fn] || e2.goingUpIndicator())
+                                    && (!summonDn[fn] || e2.goingDownIndicator()))
+                                        score -= 50 * (1 - Math.abs(e2.nearestFloor - fn) / floors.length)
+                                })
+                            // Add the estimated time to reach that floor
+                            var distance = Math.abs(e.nearestFloor - fn);
+                            // If the elevator would have to change directions, add some cost to the distance
+                            if(e.currentTarget >= 0 && fn != e.nearestFloor
+                            && (e.currentTarget < e.currentOrigin) != (fn < e.nearestFloor))
+                                distance += 2;
+                            choices[fn] = score - Math.pow(distance / floors.length, 1.0)
+                        })
+                        var currentScore = e.currentTarget >= 0 ? choices[e.currentTarget] : -1e9;
+                        for(var fn in choices)
+                            if((choices[fn] - currentScore) > bestBenefit.score)
+                                bestBenefit = {score:(choices[fn] - currentScore), elevator:e, target:fn}
+                    })
+                    if(bestBenefit.target < 0 || bestBenefit.target == bestBenefit.elevator.currentTarget) break;
+                    bestBenefit.elevator.reschedule(bestBenefit.target);
+                }
+                // Enact reschedulings:
+                elevators.forEach(function(e) { e.pending_reschedule() })
+            };
+            var updateNearest = function() {
+                elevators.forEach(function(e) { e.nearestFloor = e.currentFloor() })
+            }
+            var index = 0;
+            elevators.forEach(function(e) {
+                e.elevatorNumber = index++;
+                e.currentOrigin  = e.currentFloor()
+                e.currentTarget  = -1; // -1 = current state: idle
+                e.nearestFloor   = e.currentOrigin;
+                e.wishes         = {} // Where passengers want to go. {floor:timer}
+                e.pending_reschedule = function() {}
+                // Reschedule: Discard current schedule and target a new floor
+                //             fn = floor number
+                e.reschedule = function(fn) {
+                    e.currentOrigin    = e.nearestFloor;
+                    e.currentTarget    = fn;
+                    e.pending_reschedule = function() { e.destinationQueue = []; e.goToFloor(fn); e.pending_reschedule = function() {} }
+                };
+                // UpdateArrows: Update the arrow indicators for the elevator.
+                e.updateArrows = function() {
+                    var up = false, dn = false;
+                    if(e.currentTarget != -1)
+                        wishes.forEach(function(fn) {
+                            if(fn != e.currentTarget && fn > e.currentTarget) up = true;
+                            if(fn != e.currentTarget && fn < e.currentTarget) dn = true;
+                        });
+                    e.goingUpIndicator(up || !dn);
+                    e.goingDownIndicator(dn || !up);
+                }
+                e.on("idle", function()            { e.currentTarget = -1; updateNearest(); updateSchedules() })
+                e.on("passing_floor", function(fn) { updateNearest(); e.nearestFloor = fn; updateSchedules() })
+                e.on("stopped_at_floor", function(fn) {
+                    delete e.wishes[fn]; 
+                    e.currentTarget = -1; // state: idle
+                    e.currentOrigin = fn;
+                    e.updateArrows();
+                    if(e.goingUpIndicator()) delete summonUp[fn];
+                    if(e.goingDownIndicator()) delete summonDn[fn];
+                    // Don't run updateSchedules() here; idle() will be called immediately hereafter anyway.
+                })
+                e.on("floor_button_pressed", function(fn) { e.wishes[fn] = timer++; })
+            })
+            floors.forEach(function(f) {
+                var fn = f.floorNum();
+                f.on("up_button_pressed",   function() { summonUp[fn] = timer++; updateSchedules() })
+                f.on("down_button_pressed", function() { summonDn[fn] = timer++; updateSchedules() })
+            })
+        }
+    }
