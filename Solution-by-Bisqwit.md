@@ -2,7 +2,9 @@
 
 This is my best solution so far. It does utilize the up and down indicators to choose which passengers to pick.
 
-Stats in perpetual demo: after 1000s, avg wait time of 6.0s, max wait time of 17.2s, 9570 moves, 1987 people transported.
+Stats in perpetual demo (before version 1.3.0): after 1000s, avg wait time of 6.0s, max wait time of 17.2s, 9570 moves, 1987 people transported.
+
+Stats in perpetual demo (since version 1.3.1): after 1000s, avg wait time of 9.2s, max wait time of 25.4s, 5120 moves, 2473 people transported.
 
 Approximate success rates:
 
