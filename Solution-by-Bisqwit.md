@@ -252,6 +252,7 @@ Whenever an elevator arrives in a floor, the current floor is set as a new sourc
 # A global-scheduler algorithm
 
 I also tried creating a global scheduler algorithm. It isn't very good yet though.
+It runs the rescheduler every time something noteworthy happens, and its characteristic appears to be that the elevators "hesitate" a lot on where they should go next. A jumpy ride for the passengers...
 
 Stats (version 1.3.1): 2471 transported, avg. wait 11.9s, max wait 34.0s, 7338 moves
 
