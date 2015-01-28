@@ -4,9 +4,11 @@
 
 This is my best solution so far. It does utilize the up and down indicators to choose which passengers to pick.
 
-Stats in perpetual demo (before version 1.3.0): after 1000s, avg wait time of 6.0s, max wait time of 17.2s, 9570 moves, 1987 people transported.
+Stats in perpetual demo (In versions 1.2.x): after 1000s, avg wait time of 6.0s, max wait time of 17.2s, 9570 moves, 1987 people transported.
 
-Stats in perpetual demo (since version 1.3.1): after 1000s, avg wait time of 9.2s, max wait time of 25.4s, 5120 moves, 2473 people transported.
+Stats in perpetual demo (in versions 1.3.x): after 1000s, avg wait time of 9.2s, max wait time of 25.4s, 5120 moves, 2473 people transported.
+
+Stats in perpetual demo (in versions 1.4.x): after 1000s, avg wait time of 18.3s, max wait time of 107.0s, 8470 moves, 2445 people transported.
 
 Approximate success rates:
 
@@ -257,6 +259,8 @@ I also tried creating a global scheduler algorithm. It isn't very good yet thoug
 It runs the rescheduler every time something noteworthy happens, and its characteristic appears to be that the elevators "hesitate" a lot on where they should go next. A jumpy ride for the passengers...
 
 Stats (version 1.3.1): 2471 transported, avg. wait 11.9s, max wait 34.0s, 7338 moves
+
+Stats (version 1.4.0): 2428 transported, avg. wait 27.6s, max wait 104.5s, 12101 moves
 
     {
         update: function(dt, elevators, floors) {},
