@@ -84,3 +84,6 @@ And that's it!
 	        // We normally don't need to do anything here
 	    }
 	},
+
+----
+[Bisqwit](https://github.com/magwo/elevatorsaga/wiki/Solution-by-Bisqwit): I like simple solutions! However, your code fails to compile. First, there's an unnecessary comma in the end that prevents compilation. Secondly, "searching" is undefined. Removing "&& searching" made it work. Did you notice that the puzzles have changed? #10 and #17 are different since versions 1.3.x.
