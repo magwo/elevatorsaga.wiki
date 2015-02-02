@@ -33,3 +33,4 @@ More advanced solutions here.
 * [xoqem's solution](https://github.com/xoqem/ElevatorSagaSolution) for all levels (though not optimized for number of moves)
 * [AzizHarrington's Solution](https://github.com/AzizHarrington/elevatorsaga/blob/master/solutions.js) Levels 1-12 
 * [[paulhart's relatively naive solution|paulhart's relatively naive solution (all challenges)]]
+* [Eric's Solution](https://github.com/ericdorsey/elevatorsaga) for levels 1-6
