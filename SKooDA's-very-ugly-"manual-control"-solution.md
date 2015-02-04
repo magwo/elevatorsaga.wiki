@@ -6,7 +6,8 @@ Just mouse click to place, where you want to call elevator.
 This code is very ugly, so lazy to clean it and to do it right way. **Don't judge me :)**
 
 ## Code
-`{
+```javascript
+ {
     init: function(elevators, floors) {
         var shafts = [];
         
@@ -47,4 +48,5 @@ This code is very ugly, so lazy to clean it and to do it right way. **Don't judg
     update: function(dt, elevators, floors) {
         // We normally don't need to do anything here
     }
-}`
+}
+```
