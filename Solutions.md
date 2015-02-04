@@ -34,3 +34,4 @@ More advanced solutions here.
 * [AzizHarrington's Solution](https://github.com/AzizHarrington/elevatorsaga/blob/master/solutions.js) Levels 1-12 
 * [[paulhart's relatively naive solution|paulhart's relatively naive solution (all challenges)]]
 * [Eric's Solution](https://github.com/ericdorsey/elevatorsaga) for levels 1-7
+* [SKooDA's Solution](https://github.com/magwo/elevatorsaga/wiki/SKooDA's-very-ugly-%22manual-control%22-solution) for ** manualy controlled ** game
