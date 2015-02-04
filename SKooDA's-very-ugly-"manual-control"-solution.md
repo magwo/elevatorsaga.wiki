@@ -24,7 +24,7 @@ This code is very ugly, so lazy to clean it and to do it right way. **Don't judg
 
         for (f = (floors.length - 1); f >= 0; f--) {
             for (e = 0; e < elevators.length; e++) {
-                fragment = create('<div id="shaft-'+f+'-'+e+'" style="background: rgba(222,222,222,' + (f/50) +'); position: absolute; z-index: 999; width: 44px; bottom: '+ f*50 +'px; height: 50px; left: ' + (200 + e*60)+ 'px" onClick="world.elevators[0].goToFloor('+f+'); this.style.border=\'none\';"></div>') 
+                fragment = create('<div id="shaft-'+f+'-'+e+'" style="background: rgba(222,222,222,' + (f/50) +'); position: absolute; z-index: 999; width: 44px; bottom: '+ f*50 +'px; height: 50px; left: ' + (200 + e*60)+ 'px" onClick="world.elevators['+e+'].goToFloor('+f+'); this.style.border=\'none\';"></div>') 
                 world.insertBefore(fragment, world.childNodes[0]);
             }
         };
