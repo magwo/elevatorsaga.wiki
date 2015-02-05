@@ -2,7 +2,7 @@
 ## Howto use
 Just mouse click to place, where you want to call elevator.
 
-## Why is this so ugly
+## Why is this so ugly?
 This code is very ugly, so lazy to clean it and to do it right way. **Don't judge me :)**
 
 ## Code
