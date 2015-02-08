@@ -1,3 +1,4 @@
+[https://github.com/magwo/elevatorsaga/wiki/Solutions](https://github.com/magwo/elevatorsaga/wiki/Solutions)
 Will beat most levels after a few tries.  Lights work.  Code (129 lines) has documentation of what I was thinking.
 
 LEVEL 18 STATS:
