@@ -1,4 +1,3 @@
-[https://github.com/magwo/elevatorsaga/wiki/Solutions](https://github.com/magwo/elevatorsaga/wiki/Solutions)
 Will beat most levels after a few tries.  Lights work.  Code (129 lines) has documentation of what I was thinking.
 
 LEVEL 18 STATS:
@@ -10,12 +9,13 @@ Max waiting time - 41.0s
 Moves - 62666
 
 
-`{
+<code>
+{
     init: function(elevators, floors) {
-        var goingUp = [];                        //ARRAY OF FLOORS WITH UP BUTTON PRESSED, KEPT IN ORDER OF WHEN THEY WERE PRESSED
-        var goingDown = [];                      //ARRAY OF FLOORS WITH DOWN BUTTON PRESSED, KEPT IN ORDER OF WHEN THEY WERE PRESSED
-        var topFloor = floors.length - 1;        //THE FLOOR NUMBER OF THE TOP FLOOR, BECAUSE IT CHANGES ON DIFFERENT CHALLENGES
-        var next = 0;                            //A PLACE HOLDER VARIABLE USED IN A FEW PLACES
+        var goingUp = [];    //ARRAY OF FLOORS WITH UP BUTTON PRESSED, KEPT IN ORDER OF WHEN THEY WERE PRESSED
+        var goingDown = [];  //ARRAY OF FLOORS WITH DOWN BUTTON PRESSED, KEPT IN ORDER OF WHEN THEY WERE PRESSED
+        var topFloor = floors.length - 1; //THE FLOOR NUMBER OF THE TOP FLOOR, BECAUSE IT CHANGES ON DIFFERENT CHALLENGES
+        var next = 0;        //A PLACE HOLDER VARIABLE USED IN A FEW PLACES
         
         // FLOOR BUTTON PRESS LISTENER
         _.each(floors, function(floor) {                        //FOR EACH FLOOR
@@ -138,4 +138,5 @@ Moves - 62666
     update: function(dt, elevators, floors) {
         // We normally don't need to do anything here
     }
-}`
+}
+</code>
