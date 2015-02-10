@@ -36,17 +36,18 @@
             var closure = function(floor, name, goingUp) {
                 return function() {
                     var floorNum = floor.floorNum();
-                    var minLoadIndex = 0;
-                    for (var j = 1; j < elevatorTotal; j++) {
-                        if (elevators[j].loadFactor() < elevators[minLoadIndex].loadFactor() ||
-                            (elevators[j].loadFactor() == elevators[minLoadIndex].loadFactor() &&
-                             Math.abs(elevators[j].currentFloor() - floorNum) < Math.abs(elevators[minLoadIndex].currentFloor() - floorNum))) {
-                            minLoadIndex = j;
-                        }
-                    }
-                    // least loaded is less efficient
-                    // isDestination[minLoadIndex][floorNum][goingUp] = true;
                     isDestination[floorNum % elevatorTotal][floorNum][goingUp] = true;
+
+                    // least loaded is less efficient
+                    // var minLoadIndex = 0;
+                    // for (var j = 1; j < elevatorTotal; j++) {
+                    //      if (elevators[j].loadFactor() < elevators[minLoadIndex].loadFactor() ||
+                    //         (elevators[j].loadFactor() == elevators[minLoadIndex].loadFactor() &&
+                    //          Math.abs(elevators[j].currentFloor() - floorNum) < Math.abs(elevators[minLoadIndex].currentFloor() - floorNum))) {
+                    //         minLoadIndex = j;
+                    //     }
+                    // }
+                    // isDestination[minLoadIndex][floorNum][goingUp] = true;
                 }
             }
             floors[i].on("up_button_pressed", closure(floors[i], 'up_button_pressed', true));
