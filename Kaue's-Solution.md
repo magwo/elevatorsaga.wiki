@@ -1,8 +1,8 @@
-Each elevator is fair (ie no starvation), always goes all the way up before going down (and vice-versa), unless, of course, there is no need to go all the way.
-
-Use direction lights to avoid picking up too many people.
-
-Load balancing use the modulo operator (it is more effective than 'least loaded').
+* For level 17
+* Each elevator is fair (ie no starvation), always goes all the way up before going down (and vice-versa), unless, of course, there is no need to go all the way
+* Using direction lights to avoid picking up too many people
+* Load balancing using the modulo operator (it is more effective than 'least loaded')
+* Local scheduling (ie not global)
 
 ```javascript
 {
