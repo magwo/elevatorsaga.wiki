@@ -1,10 +1,10 @@
 ```javascript
 {
     init: function(elevators, floors) {
-        var floorTotal = floors.length;  // highest floor + 1.
+        var floorTotal = floors.length;
         var elevatorTotal = elevators.length;
-        var goingUp = [];
-        var isDestination = [];
+        var goingUp = []; // elevator -> boolean (up = true)
+        var isDestination = [];  // elevator -> floor -> boolean (up = true)
         
         for (var i = 0; i < elevatorTotal; i++) {
             goingUp[i] = true;
@@ -129,3 +129,8 @@
 }
 ```
 
+Each elevator is fair (ie no starvation), always goes all the way up before going down (and vice-versa), unless, of course, there is no need to go all the way.
+
+Use direction lights to avoid picking up too many people.
+
+Load balancing use the modulo operator (it is more effective than 'least loaded').
