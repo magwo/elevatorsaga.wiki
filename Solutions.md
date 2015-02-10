@@ -37,4 +37,4 @@ More advanced solutions here.
 * [Eric's Solution](https://github.com/ericdorsey/elevatorsaga) for levels 1-7
 * [SKooDA's Solution](https://github.com/magwo/elevatorsaga/wiki/SKooDA's-very-ugly-%22manual-control%22-solution) for ** manualy controlled ** game
 * [Markavian's Solution](https://github.com/magwo/elevatorsaga/wiki/Markavian's-Solution) for all levels, with a mode switch
-* [Kaue's Solution](https://github.com/magwo/elevatorsaga/wiki/Kaue's-Solution) for level 17
+* [Kaue's Solution](https://github.com/magwo/elevatorsaga/wiki/Kaue's-Solution) for level 17; each elevator is fair (ie no starvation); using direction lights; load balancing using the modulo operator (it is more effective than 'least loaded').
