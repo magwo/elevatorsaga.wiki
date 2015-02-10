@@ -1,3 +1,9 @@
+Each elevator is fair (ie no starvation), always goes all the way up before going down (and vice-versa), unless, of course, there is no need to go all the way.
+
+Use direction lights to avoid picking up too many people.
+
+Load balancing use the modulo operator (it is more effective than 'least loaded').
+
 ```javascript
 {
     init: function(elevators, floors) {
@@ -129,8 +135,3 @@
 }
 ```
 
-Each elevator is fair (ie no starvation), always goes all the way up before going down (and vice-versa), unless, of course, there is no need to go all the way.
-
-Use direction lights to avoid picking up too many people.
-
-Load balancing use the modulo operator (it is more effective than 'least loaded').
