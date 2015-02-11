@@ -13,7 +13,7 @@ Programs with simple event driven behaviour, typically less than 20 lines long.
 
 More advanced solutions here.
 
-* [bgwines's _O(log(n))-competitive_ solution](https://github.com/bgwines/elevator-saga)
+* [bgwines's _O(log(n))_-competitive solution](https://github.com/bgwines/elevator-saga)
 * [Solution with working lights!|nichampagne's Solution](https://github.com/magwo/elevatorsaga/wiki/nichampagne's-Solution-w--Working-Lights!)
 * [[Global Scheduler solution|Ariel's-Global-Scheduler]] (v 1.0)
 * [[DeSjoerd solution|Solution-by-DeSjoerd]] (v 0.9)
