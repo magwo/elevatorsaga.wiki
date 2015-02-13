@@ -39,4 +39,4 @@ More advanced solutions here.
 * [SKooDA's Solution](https://github.com/magwo/elevatorsaga/wiki/SKooDA's-very-ugly-%22manual-control%22-solution) for ** manualy controlled ** game
 * [Markavian's Solution](https://github.com/magwo/elevatorsaga/wiki/Markavian's-Solution) for all levels, with a mode switch
 * [Kaue's Solution](https://github.com/magwo/elevatorsaga/wiki/Kaue's-Solution) for level 17; each elevator is fair (ie no starvation); using direction lights; load balancing using the modulo operator (it is more effective than 'least loaded'); local scheduling.
-
+* [Jacqt and Dvdhsu](https://github.com/jacqt/elevatorbot); for level 17. Elevators go from 0 to 20 and back to 0 repeatedly
