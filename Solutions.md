@@ -8,6 +8,7 @@ Programs with simple event driven behaviour, typically less than 20 lines long.
 
 * [[Developer testing solution|developer-testing-solution]] Used when developing elevatorsaga.
 * [[Tribuadore solutions|tribuadore-solutions]] (v 0.9) Minimal solutions for each challenge.
+* [efouts solution](https://gist.github.com/efouts/0cbbfa125519ef83b27d) Passes all challenges, some may take a few tries.
 
 ## Complex solutions
 
