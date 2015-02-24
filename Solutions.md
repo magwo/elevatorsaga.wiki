@@ -43,3 +43,4 @@ More advanced solutions here.
 * [Kaue's Solution](https://github.com/magwo/elevatorsaga/wiki/Kaue's-Solution) for level 17; each elevator is fair (ie no starvation); using direction lights; load balancing using the modulo operator (it is more effective than 'least loaded'); local scheduling.
 * [Jacqt and Dvdhsu](https://github.com/jacqt/elevatorbot); for level 17. Basic solution that works surprisignly well on problem 17. Elevators go from 0 to 20 to 0 to 20 repeatedly
 * [kisPocok's Solution](https://gist.github.com/kisPocok/50deb558c941552b04c8) for level 0-12; with Hungarian comments.
+* [Xavi's solution](https://bitbucket.org/xavist/elevator-saga-solution): working direction lights, trying to model what I think is the right behaviour without going too crazy, works pretty well on most challenges
