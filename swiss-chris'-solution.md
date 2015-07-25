@@ -2,7 +2,7 @@ Solves all levels 1 thru 18 (struggles with some) - using Version 1.6.5 of eleva
 
 I tried to imitate how I imagine elevators should work, without exploring other people's solutions or algorithms: Once going in one direction, an elevator tries to continue going in that direction.
 
-I found there were some limitations to the elevator saga API so I used only what seemed to work as I expected (I stopped using "passing_floor" because when I would make the elevator visit that floor first, the "stopped_at_floor" event was never triggered. Also, I found that "Note that passengers will press the button again if they fail to enter an elevator" didn't behave as I would expect, leaving passengers waiting forever if a full elevator wasn't able to pick everybody up. I didn't investigate further into the reasons for these unexpected behaviors.).
+I found there were some limitations to the elevator saga API so I used only what seemed to work as I expected (I stopped using "passing_floor" because when I would make the elevator visit that floor first, the "stopped_at_floor" or the [idle](https://github.com/magwo/elevatorsaga/issues/92) event was never triggered. Also, I found that "Note that passengers will press the button again if they fail to enter an elevator" didn't behave as I would expect, leaving passengers waiting forever if a full elevator wasn't able to pick everybody up. I didn't investigate further into the reasons for these unexpected behaviors.).
 
 **Kudos to @efouts** who's solution I admire for it's simplicity and effectiveness. You obviously did a better job than I did at figuring out how the API works.
 
