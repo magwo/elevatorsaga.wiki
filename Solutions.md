@@ -34,6 +34,7 @@ More advanced solutions here.
 * [[Bisqwit's solution|Solution-by-Bisqwit]] for all levels
 * [Dustin's Solution](https://gist.github.com/dustinbarnes/7944c85e24011105c7c9)
 * [Jayswain's solution](https://github.com/jayswain/elevator_saga_solution) for 1 - 7
+* [Filype Pereira's solution](https://gist.github.com/fpereira1/cda14faa0cef65530b9f) for 1 - 7
 * [jstnlef's solution](https://github.com/jstnlef/elevator-saga) for most levels
 * [xoqem's solution](https://github.com/xoqem/ElevatorSagaSolution) for all levels (though not optimized for number of moves)
 * [AzizHarrington's Solution](https://github.com/AzizHarrington/elevatorsaga/blob/master/solutions.js) Levels 1-12 
