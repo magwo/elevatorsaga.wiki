@@ -47,5 +47,5 @@ More advanced solutions here.
 * [kisPocok's Solution](https://gist.github.com/kisPocok/50deb558c941552b04c8) for level 0-12; with Hungarian comments.
 * [Xavi's solution](https://bitbucket.org/xavist/elevator-saga-solution): working direction lights, trying to model what I think is the right behaviour without going too crazy, works pretty well on most challenges
 * [Tony's solution](https://github.com/tonym128/ElevatorSaga): Here's my initial solution it can solve 1 - 11 but struggles on 6 and 10 quite a lot. Basic idea is when a request comes in choose the least busy elevator based on queue. If you're passing a floor that is in the queue, stop at it on the way and remove it.
-* [akadrac's solution](https://github.com/akadrac/elevatorsaga-12): Solves level 12 (should work for most earlier levels.
+* [akadrac's solution](https://github.com/akadrac/elevatorsaga): Solves level 12-13, 16-18 (no direction lights hurt it)
 * [Bentheax's solution](https://github.com/bentheax/elevator_saga): Solves levels 1-9 and 16+. Dead zone in the middle is due to not optimizing for max wait time. Working towards it.
