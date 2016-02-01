@@ -10,6 +10,7 @@ Programs with simple event driven behaviour, typically less than 20 lines long.
 * [[Tribuadore solutions|tribuadore-solutions]] (v 0.9) Minimal solutions for each challenge.
 * [efouts solution](https://gist.github.com/efouts/0cbbfa125519ef83b27d) Passes all challenges, some may take a few tries.
 * [santrancisco solution](https://github.com/magwo/elevatorsaga/wiki/Haxor_matrix_frustrated) Result of frustration so I hacked the matrix.
+
 ## Complex solutions
 
 More advanced solutions here.
