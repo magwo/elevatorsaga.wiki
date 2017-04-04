@@ -52,3 +52,4 @@ More advanced solutions here.
 * [akadrac's solution](https://github.com/akadrac/elevatorsaga): Solves all levels bar 13
 * [Bentheax's solution](https://github.com/bentheax/elevator_saga): Solves levels 1-9 and 16+. Dead zone in the middle is due to not optimizing for max wait time. Working towards it.
 * [ophermit's solution](https://github.com/magwo/elevatorsaga/wiki/ophermit's-solution-without-direction-indicators.) (without direction indicators)
+* [vibby’s proposal](https://gist.github.com/vibby/19dcc6192c04ed7839458f2924a8bb18): Does not solve 13 to 15, but best (as far as I have seen) for long term stats ;) Transported: 3006, Elapsed time:2016s, Transported/s:1.49, Avg waiting time:12.0s, Max waiting time:34.4s, Moves:21299
