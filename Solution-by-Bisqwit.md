@@ -10,6 +10,8 @@ Stats in perpetual demo (in versions 1.3.x): after 1000s, avg wait time of 9.2s,
 
 Stats in perpetual demo (in versions 1.4.x): after 1000s, avg wait time of 18.3s, max wait time of 107.0s, 8470 moves, 2445 people transported.
 
+Stats in perpetual demo (in version 1.6.5): after 6000 transported people, avg wait time 11.6s (4011s), max waiting time 45.9s
+
 Approximate success rates:
 
     Challenge    1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16
