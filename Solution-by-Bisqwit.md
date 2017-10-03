@@ -264,6 +264,8 @@ Stats (version 1.3.1): 2471 transported, avg. wait 11.9s, max wait 34.0s, 7338 m
 
 Stats (version 1.4.0): 2428 transported, avg. wait 27.6s, max wait 104.5s, 12101 moves
 
+Stats in perpetual demo (in version 1.6.5): after 6000 transported people, avg wait time 17.9s (4014s), max waiting time 68.2s
+
     {
         update: function(dt, elevators, floors) {},
         init: function(elevators, floors) {
