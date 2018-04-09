@@ -1,4 +1,4 @@
-Passed all tests, you just need to change the `weight` variable depending on the test. To optimize for minimum turns you'd want to be close to 1, to optimize for minimum wait, you want to be close to 0.2.
+Passed all tests, you just need to change the `weight` variable depending on the test (and maybe run it a few times). To optimize for minimum turns you'd want to be close to 1, to optimize for minimum wait, you want to be close to 0.2.
 
 Each elevator decides where it will go every time a button is pushed, it approaches a floor with folks waiting going the same direction, or it's idle.
 
