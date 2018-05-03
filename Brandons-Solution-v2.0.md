@@ -63,4 +63,4 @@ This is an 'improved' version of Brandon's implementation. It is around 25% shor
 	update: function (dt, elevators, floors) {
 		// We normally don't need to do anything here
 	}
-}
+    }
