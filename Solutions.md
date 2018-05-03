@@ -55,3 +55,4 @@ More advanced solutions here.
 * [vibby’s proposal](https://gist.github.com/vibby/19dcc6192c04ed7839458f2924a8bb18): Does not solve 13 to 15, but best (as far as I have seen) for long term stats ;) Transported: 3006, Elapsed time:2016s, Transported/s:1.49, Avg waiting time:12.0s, Max waiting time:34.4s, Moves:21299
 * [brunneng’s solution](https://github.com/brunneng/elevatorsaga): In Challenge #19, Avg waiting time after 6000 transported people: 10.9s (anybody less?)
 * [Brandon's solution](https://github.com/magwo/elevatorsaga/wiki/Brandons-Hacked-together-answer-that-works-in-85-lines-of-code): Hacked together answer that works for all cases in 85 lines of code
+* [Brandon's Solution v.2](https://github.com/magwo/elevatorsaga/wiki/Brandons-Solution-v2.0): shorter version of previous implementation
