@@ -33,9 +33,7 @@ This is an 'improved' version of Brandon's implementation. It is around 25% shor
 			elevator.on("floor_button_pressed", function (floor) {
 				let places = elevator.getPressedFloors();
 				let cf = elevator.currentFloor();
-				let z;
-
-				z = places.findIndex(place => cf <= place);
+				let z = places.findIndex(place => cf <= place);
 				if (z >= 0) {
 					elevator.destinationQueue = places.splice(z).concat(places.splice(0, z).reverse());
 					elevator.checkDestinationQueue();
