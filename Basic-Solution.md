@@ -12,7 +12,9 @@ This implementation only reliably solves Challenges 1..4, but the most important
 
 ## Code
 
-    {
+```javaScript
+
+{
     init: function (elevators, floors) {
         console.clear();
         const weight = 0.3;
@@ -90,4 +92,6 @@ This implementation only reliably solves Challenges 1..4, but the most important
     update: function (dt, elevators, floors) {
         // We normally don't need to do anything here
     }
-    }
+}
+```
+
