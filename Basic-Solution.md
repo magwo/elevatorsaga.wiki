@@ -1,6 +1,6 @@
 ## Overview
 
-This implementation only reliably solves Challenges 1..4, but the most important thing is that it is a skeleton which shows you how the Elevator API works, and gives you a skeleton to improve on.
+This implementation has some problems with some challenges 6 onwards, but the most important thing is that it is a skeleton which shows you how the Elevator API works, and gives you a skeleton to improve on.
 
 ## Features:
 
