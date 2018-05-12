@@ -65,11 +65,13 @@ This implementation only reliably solves Challenges 1..4, but the most important
                 let target = floorNum;
                 elevator.goToFloor(target);
             });
-            
+
             elevator.on("passing_floor", function (floorNum, direction) {
                 let floor = floors[floorNum];
+                let pressed = elevator.getPressedFloors();
+                let stop = floor.buttonStates[direction] && (elevator.loadFactor() < weight);
                 // if we're going in the same direction as the button, we can stop
-                if (floor.buttonStates[direction] && elevator.loadFactor() < weight) {
+                if ((pressed.indexOf( floorNum) >= 0) || stop) {
                     elevator.goToFloor(floorNum, true);
                 }
 
@@ -98,11 +100,11 @@ This implementation only reliably solves Challenges 1..4, but the most important
         });
 
     }
-,
+    ,
 
-    update: function (dt, elevators, floors) {
-        // We normally don't need to do anything here
-    }
+        update: function (dt, elevators, floors) {
+            // We normally don't need to do anything here
+        }
 }
 ```
 
