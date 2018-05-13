@@ -6,7 +6,7 @@ Uses a queue `next` that holds which floors are waiting for an elevator, as well
 
 The trick to getting this to work was to make sure more than one elevator wasn't going to the same floor for the same signal, which requires constant culling of the `next` queue.
 
-```
+```javaScript
 {
     init: function(elevators, floors) {
         console.clear();
