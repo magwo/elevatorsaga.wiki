@@ -66,12 +66,16 @@ This implementation has some problems with some challenges 6 onwards, but the mo
                 elevator.goToFloor(target);
             });
 
+
             elevator.on("passing_floor", function (floorNum, direction) {
                 let floor = floors[floorNum];
                 let pressed = elevator.getPressedFloors();
-                let stop = floor.buttonStates[direction] && (elevator.loadFactor() < weight);
+                let stop = floor.buttonStates[direction] && elevator.loadFactor() < weight;
                 // if we're going in the same direction as the button, we can stop
-                if ((pressed.indexOf( floorNum) >= 0) || stop) {
+                if (stop || (pressed.indexOf( floorNum) >= 0)) {
+                    // remove this floor from destinations
+                    elevator.destinationQueue = elevator.destinationQueue.filter( (d) => (d !== floorNum));
+                    // no need to checkDestinationQueue as done in here...
                     elevator.goToFloor(floorNum, true);
                 }
 
