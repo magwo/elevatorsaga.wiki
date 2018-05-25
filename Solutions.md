@@ -57,3 +57,4 @@ More advanced solutions here.
 * [brunneng’s solution](https://github.com/brunneng/elevatorsaga): In Challenge #19, Avg waiting time after 6000 transported people: 10.9s (anybody less?)
 * [Brandon's solution](https://github.com/magwo/elevatorsaga/wiki/Brandons-Hacked-together-answer-that-works-in-85-lines-of-code): Hacked together answer that works for all cases in 85 lines of code
 * [Brandon's Solution v.2](https://github.com/magwo/elevatorsaga/wiki/Brandons-Solution-v2.0): shorter version of previous implementation
+* [onozaty's solution](https://github.com/onozaty/elevator-saga-solution/blob/master/README.md): This code cleared all Challenges.
