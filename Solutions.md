@@ -58,3 +58,4 @@ More advanced solutions here.
 * [Brandon's solution](https://github.com/magwo/elevatorsaga/wiki/Brandons-Hacked-together-answer-that-works-in-85-lines-of-code): Hacked together answer that works for all cases in 85 lines of code
 * [Brandon's Solution v.2](https://github.com/magwo/elevatorsaga/wiki/Brandons-Solution-v2.0): shorter version of previous implementation
 * [onozaty's solution](https://github.com/onozaty/elevator-saga-solution/blob/master/README.md): This code cleared all Challenges.
+* [Kate Rose Morley’s solution](https://github.com/KateRoseMorley/elevator-saga-solution): An educational solution, with a clearly structured algorithm accompanied by extensive documentation. Achieves a long-term average waiting time of 11.8 seconds on the perpetual demo while keeping the maximum waiting time to around 40 seconds.
