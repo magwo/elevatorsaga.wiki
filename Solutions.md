@@ -60,4 +60,5 @@ More advanced solutions here.
 * [onozaty's solution](https://github.com/onozaty/elevator-saga-solution/blob/master/README.md): This code cleared all Challenges.  
 [Challenge #19 when 10000 people were transported] Transported/s: 1.50, Avg waiting time: 10.9s
 * [Kate Rose Morley’s solution](https://github.com/KateRoseMorley/elevator-saga-solution): An educational solution, with a clearly structured algorithm accompanied by extensive documentation. Achieves a long-term average waiting time of 11.8 seconds on the perpetual demo while keeping the maximum waiting time to around 40 seconds.
-* [Kabosu’s solution](https://github.com/xiangzhengmao/elevator-saga): Simple but works on every level (<60 lines)
+* [Kabosu’s solution](https://github.com/xiangzhengmao/elevator-saga): Simple but works on every level (<60 lines).
+* [Zac Todd Solution](https://github.com/magwo/elevatorsaga/wiki/Zac-Todd-Solution): Direction and capcity based queueing.
