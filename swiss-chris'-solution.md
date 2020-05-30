@@ -7,7 +7,7 @@ I found there were some limitations to the elevator saga API so I used only what
 **Kudos to @efouts** who's solution I admire for it's simplicity and effectiveness. You obviously did a better job than I did at figuring out how the API works.
 
 And of course **a huge thanks to @magwo** for the elevator saga. I enjoyed it immensely.
-
+```js
     {
         init: function(elevators, floors) {
             var topFloor = floors.length-1;
@@ -269,3 +269,4 @@ And of course **a huge thanks to @magwo** for the elevator saga. I enjoyed it im
             // We normally don't need to do anything here
         }
     }
+```
