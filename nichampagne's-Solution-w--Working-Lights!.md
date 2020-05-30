@@ -8,7 +8,7 @@ Avg waiting time - 12.4s
 Max waiting time - 41.0s  
 Moves - 62666
 
-
+```js
     {
         init: function(elevators, floors) {
             var goingUp = [];    //ARRAY OF FLOORS WITH UP BUTTON PRESSED, KEPT IN ORDER OF WHEN THEY WERE PRESSED
@@ -138,3 +138,4 @@ Moves - 62666
             // We normally don't need to do anything here
         }
     }
+```
