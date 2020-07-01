@@ -3,7 +3,7 @@ Solve everything, literally, by haxor the matrix
 So this really is just a joke, after having some frustration with javascript and its quirk, I have decided to just... hack the matrix and get it over and done with. Of course, I will revisit later when i have more time though ;)
 
 
-```
+```js
 {
     init: function(elevators, floors) {
         var elevator = elevators[0]; // Let's use the first elevator
