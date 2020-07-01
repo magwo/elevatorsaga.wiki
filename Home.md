@@ -1,3 +1,5 @@
-Welcome to the Elevator Saga wiki!
+## Welcome to the Elevator Saga wiki!
 
-Post your solutions and comments in the [[Solutions|solutions]] page!
+Elevator saga is a game where you control a set of elevators using `javascript`!
+
+You can view other people's solutions or post your own on the [[Solutions|solutions]] page!
