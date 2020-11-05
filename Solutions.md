@@ -12,6 +12,7 @@ Programs with simple event driven behaviour, typically less than 20 lines long.
 * [santrancisco solution](https://github.com/magwo/elevatorsaga/wiki/Haxor_matrix_frustrated) Result of frustration so I hacked the matrix.
 * [bschne solution](https://github.com/bschne/elevator-saga/blob/master/elevatorsaga.js) Simple event-driven solution built around a few basic rules, solves challenges one through twelve.
 * [Basic Solution](https://github.com/magwo/elevatorsaga/wiki/Basic-Solution). Only solves challenges 1..4, but does show use of most of the API, including multiple floors and elevators, and direction indicators, and can be used as a basis of a more complex solution.
+* [wwboy6's Solution](https://github.com/magwo/elevatorsaga/wiki/Kay-Chan's-Solution). Solve all levels (Require many tries for level 13 15)
 
 ## Complex solutions
 
