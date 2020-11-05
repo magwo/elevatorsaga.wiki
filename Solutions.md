@@ -12,7 +12,6 @@ Programs with simple event driven behaviour, typically less than 20 lines long.
 * [santrancisco solution](https://github.com/magwo/elevatorsaga/wiki/Haxor_matrix_frustrated) Result of frustration so I hacked the matrix.
 * [bschne solution](https://github.com/bschne/elevator-saga/blob/master/elevatorsaga.js) Simple event-driven solution built around a few basic rules, solves challenges one through twelve.
 * [Basic Solution](https://github.com/magwo/elevatorsaga/wiki/Basic-Solution). Only solves challenges 1..4, but does show use of most of the API, including multiple floors and elevators, and direction indicators, and can be used as a basis of a more complex solution.
-* [wwboy6's Solution](https://github.com/magwo/elevatorsaga/wiki/wwboy6's-Solution). Solve all levels (Require many tries for level 13-15)
 
 ## Complex solutions
 
@@ -63,3 +62,4 @@ More advanced solutions here.
 * [Kate Rose Morley’s solution](https://github.com/KateRoseMorley/elevator-saga-solution): An educational solution, with a clearly structured algorithm accompanied by extensive documentation. Achieves a long-term average waiting time of 11.8 seconds on the perpetual demo while keeping the maximum waiting time to around 40 seconds.
 * [Kabosu’s solution](https://github.com/xiangzhengmao/elevator-saga): Simple but works on every level (<60 lines).
 * [Zac Todd Solution](https://github.com/magwo/elevatorsaga/wiki/Zac-Todd-Solution): Direction and capcity based queueing.
+* [wwboy6's Solution](https://github.com/magwo/elevatorsaga/wiki/wwboy6's-Solution). Solve all levels (Require many tries for level 13-15)
