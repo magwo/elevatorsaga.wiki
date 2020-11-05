@@ -1,4 +1,3 @@
-# Kay Chan's Solution
 Event Driven, Solve all levels (Require many tries for level 13 15)
 
 Event Driven solution (No code in update function)
