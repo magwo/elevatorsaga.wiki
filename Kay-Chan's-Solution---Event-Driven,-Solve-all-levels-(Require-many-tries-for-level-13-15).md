@@ -20,7 +20,7 @@ All "search" operations are done by "searchPassenger"
 
 "isServedUp" and "isServedDown" indicate if an elevator is going to that floor to serve, and so the searching would skip the served passengers.
 
-`
+```javascript
 {
   init: function (elevators, floors) {
     const controller = this;
@@ -161,4 +161,4 @@ All "search" operations are done by "searchPassenger"
     elevator.goToFloor(floor.floorNum());
   },
 }
-`
+```
