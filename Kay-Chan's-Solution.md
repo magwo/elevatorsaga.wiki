@@ -1,3 +1,6 @@
+# Kay Chan's Solution
+Event Driven, Solve all levels (Require many tries for level 13 15)
+
 Event Driven solution (No code in update function)
 This method would store additional informations in "stats" of floor and elevator. A method "changeDirection" would be added to elevator.
 The function "searchPassenger" is a bit tricky. It is used when elevator search passenger to serve.
