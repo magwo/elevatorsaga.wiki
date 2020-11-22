@@ -13,7 +13,7 @@
             var dir = Math.sign(pressed.filter(f => f != curr_floor).pop()-curr_floor) || 0
 
             var add = dir == 0 ? arr : arr.filter(el => Math.sign(el) == dir && [dir, 0].includes(Math.sign(Math.abs(el)-curr_floor)))
-            var possible_options = (e.loadFactor() < 0.5 ? add : []).concat(pressed).sort().reverse()
+            var possible_options = (e.loadFactor() < 0.5 ? add : []).concat(pressed)
 
             var floor = possible_options.reduce((m, f) => ds(curr_floor,m) < ds(curr_floor,f)  ? m : f, Infinity)
 
