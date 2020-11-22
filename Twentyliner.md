@@ -19,7 +19,7 @@
 
             if (isFinite(floor)){
                 arr = e.stop() || arr.filter(e => e != floor)
-                e.goingDownIndicator(dir <= 0).goingUpIndicator(dir >= 0).goToFloor(Math.abs(floor), true);
+                e.goingDownIndicator(dir <= 0).goingUpIndicator(dir >= 0).goToFloor(Math.abs(floor));
             }
         })
     }}
