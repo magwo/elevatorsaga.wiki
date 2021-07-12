@@ -1,5 +1,5 @@
 Привет всем! Я заинтересовался JS, и случайно нашёл эту игру.
-Первое моё решение было такое:
+Первое моё решение было такое
 `
 {init: function(elevators, floors) {
         var elevator = elevators[0]; // Let's use the first elevator
@@ -12,9 +12,7 @@
             elevator.goToFloor(0);
         });
 update: function(dt, elevators, floors) {
-            // We normally don't need to do anything here
-        }
-}
+            // We normally don't need to do anything here}}
 
 ` 
 
@@ -45,12 +43,10 @@ elevator.on("up_button_pressed", function(floorNum)
             // Может, сказать лифту, чтобы он поднялся на этот этаж?
                 { elevator.goToFloor(floorNum);
         });
-
     },
         update: function(dt, elevators, floors) {
-            // We normally don't need to do anything here
-        }
-}
+            // We normally don't need to do anything here }}
 
 `
+Лифт подымается на верхний этаж и спускается вниз, и реагирует на кнопки в лифте, как сделать, что бы лифт реагировал на кнопки этажей я так и не понял.
 
