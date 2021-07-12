@@ -1,0 +1,26 @@
+
+`
+{
+    init: function(elevators, floors) {
+        var elevator = elevators[0]; // Let's use the first elevator
+
+        // Каждый раз, когда лифт простаивает (больше нет пунктов назначения в очереди) ...
+        elevator.on("idle", function() {
+            // Пойдем на все этажи (или один забыли?)
+            elevator.goToFloor(0);
+            elevator.goToFloor(4);
+        });
+        elevator.on("up_button_pressed", function(floorNum)
+                    // Слушайте событие «up_button_pressed», которое возникает, когда пассажир нажимает кнопку «вверх» на полу, на котором он ожидает. Это указывает на то, что пассажир хочет перейти на другой этаж.
+                    { elevator.goToFloor(floorNum);
+                    } );
+       elevator.on("floor_button_pressed", function(floorNum) 
+            // Может, сказать лифту, чтобы он поднялся на этот этаж?
+                { elevator.goToFloor(floorNum);
+        });
+
+    },
+        update: function(dt, elevators, floors) {
+            // We normally don't need to do anything here
+        }
+}`
