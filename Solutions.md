@@ -18,6 +18,8 @@ Programs with simple event driven behaviour, typically less than 20 lines long.
 
 More advanced solutions here.
 
+[[Good but can't beat all levels|Good-Ai(cannot-complete-all-levels)]]
+
 * [[swiss chris' solution|swiss-chris'-solution]] Solves all levels 1 thru 18 (struggles with some)
 * [_O(log(n))_-competitive solution](https://github.com/bgwines/elevator-saga)
 * [Solution with working lights!|nichampagne's Solution](https://github.com/magwo/elevatorsaga/wiki/nichampagne's-Solution-w--Working-Lights!)
