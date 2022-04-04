@@ -66,4 +66,4 @@ More advanced solutions here.
 * [Zac Todd Solution](https://github.com/magwo/elevatorsaga/wiki/Zac-Todd-Solution): Direction and capcity based queueing.
 * [wwboy6's Solution](https://github.com/magwo/elevatorsaga/wiki/wwboy6's-Solution). Event Driven. Solve all levels (Require many tries for level 13-15)
 * [jamy015's solution](https://gist.github.com/jamy015/f11a00ca7aa0e3bb0b6a8e79d42530b8): can beat levels 1-11, sometimes after trying your luck a few times.
-* [Phill's solution] (https://github.com/magwo/elevatorsaga/wiki/%231-Ultimate-Elevator-Saga-Solution-Greatest-Victory-of-All-Time): Genius solution by legendary programming master
+* [Phill's solution](https://github.com/magwo/elevatorsaga/wiki/%231-Ultimate-Elevator-Saga-Solution-Greatest-Victory-of-All-Time): Genius solution by legendary programming master
