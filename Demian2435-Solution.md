@@ -1,4 +1,4 @@
-Simple solution.
+Simple but effective solution.
 
 ```js
 {
