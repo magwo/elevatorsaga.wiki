@@ -1,3 +1,4 @@
+```javascript
 {
     init: function(elevators, floors) {
         var top = floors.length - 1;
@@ -92,3 +93,4 @@
         // We normally don't need to do anything here
     }
 }
+```
