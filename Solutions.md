@@ -4,7 +4,7 @@ Post your programs for elevator control here! Please create a new page for your 
 
 ## Simple solutions
 
-Programs with simple event driven behaviour, typically less than 20 lines long.
+Programs with simple behaviour, typically less than 20 lines long.
 
 * [[Developer testing solution|developer-testing-solution]] Used when developing elevatorsaga.
 * [[Twentyliner|Twentyliner]] Complete solution for all 18 challenges in 20 lines of code
