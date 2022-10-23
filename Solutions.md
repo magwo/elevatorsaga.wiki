@@ -18,6 +18,7 @@ Programs with simple behaviour, typically less than 20 lines long.
 
 More advanced solutions here.
 
+* [[pierrebai's solution|pierrebai's solution]] solves all levels. Sometimes requires multiple tries. On perpetual challenge: average 12.2s, max 40.1s.
 * [[Good but can't beat all levels|Good-Ai(cannot-complete-all-levels)]]
 * [[swiss chris' solution|swiss-chris'-solution]] Solves all levels 1 thru 18 (struggles with some)
 * [_O(log(n))_-competitive solution](https://github.com/bgwines/elevator-saga)
