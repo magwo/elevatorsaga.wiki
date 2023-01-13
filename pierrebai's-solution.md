@@ -58,7 +58,7 @@ with how real elevators work. That seemed esthetically important to me.
 
 ### Elevators no requests
 
-See: [elevators by requests](https://github.com/pierrebai/elevators/blob/main/elevators_by_requests.js)
+See: [elevators no requests](https://github.com/pierrebai/elevators/blob/main/elevators_no_requests.js)
 
 I wondered if it would possible to get rid of the requests queue. Instead of
 using an explicit queue, I thought I could use the set of lit-up floor buttons
