@@ -13,6 +13,7 @@ Programs with simple behaviour, typically less than 20 lines long.
 * [santrancisco solution](https://github.com/magwo/elevatorsaga/wiki/Haxor_matrix_frustrated) Result of frustration so I hacked the matrix.
 * [bschne solution](https://github.com/bschne/elevator-saga/blob/master/elevatorsaga.js) Simple event-driven solution built around a few basic rules, solves challenges one through twelve.
 * [Basic Solution](https://github.com/magwo/elevatorsaga/wiki/Basic-Solution). Only solves challenges 1..4, but does show use of most of the API, including multiple floors and elevators, and direction indicators, and can be used as a basis of a more complex solution.
+* [Aidan Stupid Simple Solution](https://github.com/magwo/elevatorsaga/wiki/Aidan-Stupid-Simple-Solution-Solves-1..7) Only solves 1..7 , but only adds 2 lines of code to the base layout.
 
 ## Complex solutions
 
