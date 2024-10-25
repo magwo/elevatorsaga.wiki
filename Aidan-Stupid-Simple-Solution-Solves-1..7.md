@@ -4,7 +4,8 @@ This does nothing more than go to ground on idle and then go to the next button 
 
 Solves 1-7, some after many attempts.
 
-`{
+```javascript
+{
     init: function(elevators, floors) {
         elevators.forEach(function (elevator, index) {
             elevator.on("idle", function() { elevator.goToFloor(0); });
@@ -13,4 +14,5 @@ Solves 1-7, some after many attempts.
     },
     update: function(dt, elevators, floors) {
     }
-}`
+}
+```
