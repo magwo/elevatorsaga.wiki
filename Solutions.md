@@ -10,7 +10,6 @@ Programs with simple behaviour, typically less than 20 lines long.
 * [[Twentyliner|Twentyliner]] Complete solution for all 18 challenges in 20 lines of code
 * [[Tribuadore solutions|tribuadore-solutions]] (v 0.9) Minimal solutions for each challenge.
 * [efouts solution](https://gist.github.com/efouts/0cbbfa125519ef83b27d) Passes all challenges, some may take a few tries.
-* [santrancisco solution](https://github.com/magwo/elevatorsaga/wiki/Haxor_matrix_frustrated) Result of frustration so I hacked the matrix.
 * [bschne solution](https://github.com/bschne/elevator-saga/blob/master/elevatorsaga.js) Simple event-driven solution built around a few basic rules, solves challenges one through twelve.
 * [Basic Solution](https://github.com/magwo/elevatorsaga/wiki/Basic-Solution). Only solves challenges 1..4, but does show use of most of the API, including multiple floors and elevators, and direction indicators, and can be used as a basis of a more complex solution.
 * [Aidan Stupid Simple Solution](https://github.com/magwo/elevatorsaga/wiki/Aidan-Stupid-Simple-Solution-Solves-1..7) Only solves 1..7 , but only adds 2 lines of code to the base layout.
@@ -47,7 +46,6 @@ More advanced solutions here.
 * [AzizHarrington's Solution](https://github.com/AzizHarrington/elevatorsaga/blob/master/solutions.js) Levels 1-12 
 * [[paulhart's relatively naive solution|paulhart's relatively naive solution (all challenges)]]
 * [Eric's Solution](https://github.com/ericdorsey/elevatorsaga) for levels 1-7
-* [SKooDA's Solution](https://github.com/magwo/elevatorsaga/wiki/SKooDA's-very-ugly-%22manual-control%22-solution) for ** manualy controlled ** game
 * [Markavian's Solution](https://github.com/magwo/elevatorsaga/wiki/Markavian's-Solution) for all levels, with a mode switch
 * [Kaue's Solution](https://github.com/magwo/elevatorsaga/wiki/Kaue's-Solution) for level 17; each elevator is fair (ie no starvation); using direction lights; load balancing using the modulo operator (it is more effective than 'least loaded'); local scheduling.
 * [jacqt and dvdhsu](https://github.com/jacqt/elevatorbot); for level 17. Basic solution that works surprisingly well on problem 17. Elevators go from 0 to 20 to 0 to 20 repeatedly
@@ -69,4 +67,12 @@ More advanced solutions here.
 * [wwboy6's Solution](https://github.com/magwo/elevatorsaga/wiki/wwboy6's-Solution). Event Driven. Solve all levels (Require many tries for level 13-15)
 * [jamy015's solution](https://gist.github.com/jamy015/f11a00ca7aa0e3bb0b6a8e79d42530b8): can beat levels 1-11, sometimes after trying your luck a few times.
 * [Altairchen's solution](https://github.com/cyclonemagnum/Solution-for-elevatorsaga): can beat challenge=18
-* [somejeff's-**healthy**-solution](https://github.com/magwo/elevatorsaga/wiki/somejeff's-**healthy**-solution): Take the stairs!
+
+
+## "Thinking Out of the Box" solutions
+
+Programs that bend the rules.
+
+* [santrancisco solution](https://github.com/magwo/elevatorsaga/wiki/Haxor_matrix_frustrated) Result of frustration so I hacked the matrix.
+* [SKooDA's Solution](https://github.com/magwo/elevatorsaga/wiki/SKooDA's-very-ugly-%22manual-control%22-solution) for ** manualy controlled ** game
+* [somejeff's **healthy** solution](https://github.com/magwo/elevatorsaga/wiki/somejeff's-**healthy**-solution): Take the stairs!
