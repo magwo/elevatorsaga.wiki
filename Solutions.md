@@ -63,7 +63,7 @@ More advanced solutions here.
 [Challenge #19 when 10000 people were transported] Transported/s: 1.50, Avg waiting time: 10.9s
 * [Kate Rose Morley’s solution](https://github.com/KateRoseMorley/elevator-saga-solution): An educational solution, with a clearly structured algorithm accompanied by extensive documentation. Achieves a long-term average waiting time of 11.8 seconds on the perpetual demo while keeping the maximum waiting time to around 40 seconds.
 * [Kabosu’s solution](https://github.com/xiangzhengmao/elevator-saga): Simple but works on every level (<60 lines).
-* [Zac Todd Solution](https://github.com/magwo/elevatorsaga/wiki/Zac-Todd-Solution): Direction and capcity based queueing.
+* [Zac Todd Solution](https://github.com/magwo/elevatorsaga/wiki/Zac-Todd-Solution): Direction and capacity based queueing.
 * [wwboy6's Solution](https://github.com/magwo/elevatorsaga/wiki/wwboy6's-Solution). Event Driven. Solve all levels (Require many tries for level 13-15)
 * [jamy015's solution](https://gist.github.com/jamy015/f11a00ca7aa0e3bb0b6a8e79d42530b8): can beat levels 1-11, sometimes after trying your luck a few times.
 * [Altairchen's solution](https://github.com/cyclonemagnum/Solution-for-elevatorsaga): can beat challenge=18
@@ -74,5 +74,5 @@ More advanced solutions here.
 Programs that bend the rules.
 
 * [santrancisco solution](https://github.com/magwo/elevatorsaga/wiki/Haxor_matrix_frustrated) Result of frustration so I hacked the matrix.
-* [SKooDA's Solution](https://github.com/magwo/elevatorsaga/wiki/SKooDA's-very-ugly-%22manual-control%22-solution) for ** manualy controlled ** game
+* [SKooDA's Solution](https://github.com/magwo/elevatorsaga/wiki/SKooDA's-very-ugly-%22manual-control%22-solution) for ** manually controlled ** game
 * [somejeff's **healthy** solution](https://github.com/magwo/elevatorsaga/wiki/somejeff's-**healthy**-solution): Take the stairs!
