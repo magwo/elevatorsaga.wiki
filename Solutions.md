@@ -14,6 +14,9 @@ Programs with simple behaviour, typically less than 20 lines long.
 * [Basic Solution](https://github.com/magwo/elevatorsaga/wiki/Basic-Solution). Only solves challenges 1..4, but does show use of most of the API, including multiple floors and elevators, and direction indicators, and can be used as a basis of a more complex solution.
 * [Aidan Stupid Simple Solution](https://github.com/magwo/elevatorsaga/wiki/Aidan-Stupid-Simple-Solution-Solves-1..7) Only solves 1..7 , but only adds 2 lines of code to the base layout.
 
+* [[Ankita's detailedly explained easy solutions]] 
+will get updates everyday with detailed explanation 
+
 
 
 ## Complex solutions
