@@ -1,4 +1,4 @@
-[text](url)# Solutions
+# Solutions
 
 Post your programs for elevator control here! Please create a new page for your solution and link to it from here.
 
