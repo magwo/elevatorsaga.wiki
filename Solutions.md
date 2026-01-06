@@ -68,6 +68,9 @@ More advanced solutions here.
 * [jamy015's solution](https://gist.github.com/jamy015/f11a00ca7aa0e3bb0b6a8e79d42530b8): can beat levels 1-11, sometimes after trying your luck a few times.
 * [Altairchen's solution](https://github.com/cyclonemagnum/Solution-for-elevatorsaga): can beat challenge=18
 
+* [Easy solution  with explanation]
+*I will update it on daily basis
+
 
 ## "Thinking Out of the Box" solutions
 
