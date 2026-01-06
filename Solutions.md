@@ -1,4 +1,4 @@
-# Solutions
+[text](url)# Solutions
 
 Post your programs for elevator control here! Please create a new page for your solution and link to it from here.
 
@@ -13,6 +13,10 @@ Programs with simple behaviour, typically less than 20 lines long.
 * [bschne solution](https://github.com/bschne/elevator-saga/blob/master/elevatorsaga.js) Simple event-driven solution built around a few basic rules, solves challenges one through twelve.
 * [Basic Solution](https://github.com/magwo/elevatorsaga/wiki/Basic-Solution). Only solves challenges 1..4, but does show use of most of the API, including multiple floors and elevators, and direction indicators, and can be used as a basis of a more complex solution.
 * [Aidan Stupid Simple Solution](https://github.com/magwo/elevatorsaga/wiki/Aidan-Stupid-Simple-Solution-Solves-1..7) Only solves 1..7 , but only adds 2 lines of code to the base layout.
+
+* [Easy solution  with explanation]
+Easy-solution--with-explanation.rdoc
+*I will update it on daily 
 
 ## Complex solutions
 
@@ -68,9 +72,7 @@ More advanced solutions here.
 * [jamy015's solution](https://gist.github.com/jamy015/f11a00ca7aa0e3bb0b6a8e79d42530b8): can beat levels 1-11, sometimes after trying your luck a few times.
 * [Altairchen's solution](https://github.com/cyclonemagnum/Solution-for-elevatorsaga): can beat challenge=18
 
-* [Easy solution  with explanation]
-*I will update it on daily basis
-[Easy-solution--with-explanation.rdoc]
+]
 
 
 ## "Thinking Out of the Box" solutions
