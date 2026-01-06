@@ -70,6 +70,7 @@ More advanced solutions here.
 
 * [Easy solution  with explanation]
 *I will update it on daily basis
+[Easy-solution--with-explanation.rdoc]
 
 
 ## "Thinking Out of the Box" solutions
