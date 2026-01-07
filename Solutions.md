@@ -16,6 +16,7 @@ Programs with simple behaviour, typically less than 20 lines long.
 
 * [[Ankita's detailedly explained easy solutions]] 
 will get updates everyday with detailed explanation 
+* [[Ankita's detailedly explained easy solutions part 2]] part with 4 - 5
 
 
 
