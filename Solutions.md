@@ -74,7 +74,7 @@ More advanced solutions here.
 * [wwboy6's Solution](https://github.com/magwo/elevatorsaga/wiki/wwboy6's-Solution). Event Driven. Solve all levels (Require many tries for level 13-15)
 * [jamy015's solution](https://gist.github.com/jamy015/f11a00ca7aa0e3bb0b6a8e79d42530b8): can beat levels 1-11, sometimes after trying your luck a few times.
 * [Altairchen's solution](https://github.com/cyclonemagnum/Solution-for-elevatorsaga): can beat challenge=18
-* [qwertzguy's solution](https://github.com/magwo/elevatorsaga/wiki/qwertzguy's-solution): beats all levels, relies on "passing_floor" event.
+* [qwertzguy's solution](https://github.com/magwo/elevatorsaga/wiki/qwertzguy's-solution): beats all levels, relies on "passing_floor" event, 75 lines of code.
 
 
 ## "Thinking Out of the Box" solutions
